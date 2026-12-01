@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+  <!-- Estilo customizado -->
+  <link rel="stylesheet" type="text/css" href="../../../css/geral.css">
+  <link rel="stylesheet" type="text/css" href="../../../css/formularios.css">
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/1e631c2bc0.js" crossorigin="anonymous"></script>
+
+  <title>Parecer da CIS/CPPD - Afastamento Integral</title>
+</head>
+
+<body>
+  <header class="cabecalho">
+
+    <div class="logo">
+      <img src="../../../assets/logo_gov.png" alt="Logo do governo e dados do órgão de emissão" class="logo-home">
+    </div>
+
+    <nav>
+      <a href="../../../index.html" class="btn btn-outline-rosa">
+
+        Voltar ao Menu Principal
+
+      </a>
+    </nav>
+  </header>
+
+  <section>
+
+    <h3>FORMULÁRIO DE SOLICITAÇÃO DE AFASTAMENTO INTEGRAL</h3>
+    <h5 id="titulo-comissao">Parecer da CIS/CPPD</h5>
+    <h6>(Lei nº 8.112/90, Decreto nº 9.991/2019 e Resolução CONSUPER nº 35/2025)</h6>
+
+    <form action="" novalidate>
+      <fieldset class="sectioncard">
+        <legend>I – DADOS PESSOAIS E FUNCIONAIS DO(A) REQUERENTE</legend>
+        <div class="linha-dupla">
+          <div class="campo-grande">
+            <label for="nome">Nome Completo:<span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="text" name="nome" id="nome" required>
+          </div>
+          <div class="campo-cargo">
+            <p> Cargo: <span class="obrigatorio" aria-hidden="true">*</span></p>
+            <label for="cargo-docente">
+              <input type="radio" name="tipo-cargo" id="cargo-docente" value="docente" required>
+              Professor EBTT
+            </label>
+            <label for="cargo-tae">
+              <input type="radio" name="tipo-cargo" id="cargo-tae" value="tae">
+              Técnico Administrativo da Educação - TAE
+            </label>
+          </div>
+          <div id="campo-cargotae"></div>
+        </div>
+
+        <div class="linha-tripla">
+          <div class="campo-inline">
+            <label for="matricula">Matrícula SIAPE:<span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="text" name="matricula" id="matricula" inputmode="numeric" pattern="[0-9]{7}" minlength="7" maxlength="7" required>
+          </div>
+          <div class="campo-inline">
+            <label for="cpf">CPF:<span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="text" name="cpf" id="cpf" size="14" maxlength="14" required>
+          </div>
+          <div class="campo-medio">
+            <label for="email">E-mail Institucional:<span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="email" name="email" id="email" placeholder="digite seu e-mail completo" required>
+          </div>
+        </div>
+        <div class="linha-tripla">
+          <div class="campo">
+            <label for="lotacao">Unidade de Lotação:<span class="obrigatorio" aria-hidden="true">*</span></label>
+            <select name="lotacao" id="lotacao" required>
+              <option value="" disabled selected>Selecione uma unidade</option>
+              <option value="abelardo-luz">Campus Abelardo Luz</option>
+              <option value="araquari">Campus Araquari</option>
+              <option value="blumenau">Campus Blumenau</option>
+              <option value="brusque">Campus Brusque</option>
+              <option value="camboriu">Campus Camboriú</option>
+              <option value="concordia">Campus Concórdia</option>
+              <option value="fraiburgo">Campus Fraiburgo</option>
+              <option value="ibirama">Campus Ibirama</option>
+              <option value="luzerna">Campus Luzerna</option>
+              <option value="rio-do-sul">Campus Rio do Sul</option>
+              <option value="sao-bento">Campus São Bento do Sul</option>
+              <option value="sao-francisco">Campus São Francisco do Sul</option>
+              <option value="santa-rosa">Campus Santa Rosa do Sul</option>
+              <option value="sombrio">Campus Sombrio</option>
+              <option value="videira">Campus Videira</option>
+              <option value="reitoria">Reitoria Administrativa</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="exercicio">Unidade de Exercício:<span class="obrigatorio" aria-hidden="true">*</span></label>
+            <select name="exercicio" id="exercicio" required>
+              <option value="" disabled selected>Selecione uma unidade</option>
+              <option value="abelardo-luz">Campus Abelardo Luz</option>
+              <option value="araquari">Campus Araquari</option>
+              <option value="blumenau">Campus Blumenau</option>
+              <option value="brusque">Campus Brusque</option>
+              <option value="camboriu">Campus Camboriú</option>
+              <option value="concordia">Campus Concórdia</option>
+              <option value="fraiburgo">Campus Fraiburgo</option>
+              <option value="ibirama">Campus Ibirama</option>
+              <option value="luzerna">Campus Luzerna</option>
+              <option value="rio-do-sul">Campus Rio do Sul</option>
+              <option value="sao-bento">Campus São Bento do Sul</option>
+              <option value="sao-francisco">Campus São Francisco do Sul</option>
+              <option value="santa-rosa">Campus Santa Rosa do Sul</option>
+              <option value="sombrio">Campus Sombrio</option>
+              <option value="videira">Campus Videira</option>
+              <option value="reitoria">Reitoria Administrativa</option>
+            </select>
+          </div>
+          <div id="campo-unidadm"></div>
+
+        </div>
+        <div class="linha-dupla">
+          <div class="campo-grande">
+            <label for="chefia">Nome da Chefia imediata:<span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="text" name="chefia" id="chefia" required>
+          </div>
+          <div class="campo-medio">
+            <label for="email-chefia">E-mail Institucional da Chefia Imediata:<span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="email" name="email-chefia" id="email-chefia" placeholder="digite o e-mail completo" required>
+          </div>
+        </div>
+        <div class="linha-dupla">
+          <div class="campo">
+            <label for="data-sp">Data de Exercício no Serviço Público:<span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="date" name="data" id="data-sp" title="Informe a data em que iniciou o exercício no serviço público" required>
+          </div>
+          <div class="campo">
+            <label for="data-ifc">Data de Ingresso no IFC:<span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="date" name="data-ifc" id="data-ifc" title="Informe a data em que entrou em exercício no cargo que ocupa atualmente." required>
+          </div>
+
+
+          <div id="mensagemestagioprobatorio"></div>
+        </div>
+
+        <div class="linha-dupla">
+          <div class="campo">
+            <p>Recebe auxílio-transporte?<span class="obrigatorio" aria-hidden="true">*</span></p>
+            <input type="radio" name="auxilio-transporte" id="transporte-nao" value="nao" required>
+            <label for="transporte-nao"> Não</label>
+            <input type="radio" name="auxilio-transporte" id="transporte-sim" value="sim">
+            <label for="transporte-sim"> Sim</label>
+          </div>
+          <div id="mensagem-transporte"></div>
+        </div>
+        <div class="linha-tripla">
+          <div class="campo">
+            <p>Usufruiu de licença capacitação nos últimos 2 anos?<span class="obrigatorio" aria-hidden="true">*</span></p>
+            <input type="radio" name="licenca-anterior" id="licenca-nao" value="nao" required>
+            <label for="licenca-nao"> Não</label>
+            <input type="radio" name="licenca-anterior" id="licenca-sim" value="sim">
+            <label for="licenca-sim"> Sim</label>
+
+            <div id="dadoslicencapedagio" class="quantidade"></div>
+
+            <div id="mensagemlicencapedagio" class="quantidade"></div>
+          </div>
+
+
+
+          <div class="campo">
+            <p>Usufruiu de afastamento integral anteriormente?<span class="obrigatorio" aria-hidden="true">*</span></p>
+            <input type="radio" name="afastamento-anterior" id="afastamento-nao" value="nao" required>
+            <label for="afastamento-nao"> Não</label>
+            <input type="radio" name="afastamento-anterior" id="afastamento-sim" value="sim">
+            <label for="afastamento-sim"> Sim</label>
+            <div id="dadosafastpedagio" class="quantidade"></div>
+            <div id="mensagemafastpedagio" class="quantidade"></div>
+          </div>
+
+
+          <div class="campo">
+            <p>Usufruiu de Licença para tratar de interesses particulares anteriormente?<span class="obrigatorio" aria-hidden="true">*</span></p>
+            <input type="radio" name="licenca-particular" id="lip-nao" value="nao" required>
+            <label for="lip-nao"> Não</label>
+            <input type="radio" name="licenca-particular" id="lip-sim" value="sim">
+            <label for="lip-sim"> Sim</label>
+            <div id="dadoslippedagio"></div>
+            <div id="mensagemlippedagio" aria-live="polite"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="sectioncard">
+        <legend>II – DADOS DO AFASTAMENTO INTEGRAL</legend>
+
+        <div class="quantidade">
+          <p>
+            Vem requerer, com base no art. 96-A da Lei nº 8.112/1990, no Decreto nº 9.991, de 28/08/2019 e na Resolução
+            nº 35/2025, Afastamento para Pós-graduação stricto sensu ou Pós-doutorado, para o: </p>
+        </div>
+        <div class="linha">
+          <div class="campo-nivel">
+            <p>Nível:<span class="obrigatorio" aria-hidden="true">*</span></p>
+
+            <label for="nivel-mestrado">
+              <input type="radio" name="nivel" id="nivel-mestrado" value="mestrado" required>
+              Mestrado
+            </label>
+
+            <label for="nivel-doutorado">
+              <input type="radio" name="nivel" id="nivel-doutorado" value="doutorado">
+              Doutorado
+            </label>
+
+            <label for="nivel-posdoutorado">
+              <input type="radio" name="nivel" id="nivel-posdoutorado" value="posdoutorado">
+              Pós-Doutorado
+            </label>
+          </div>
+        </div>
+
+        <div class="linha-dupla">
+          <div class="campo-grande">
+            <label for="nome-pos"> Pós-Graduação em: <span class="obrigatorio" aria-hidden="true">*</span> </label>
+            <input type="text" name="nome-pos" id="nome-pos" required>
+          </div>
+
+          <div class="campo-grande">
+            <label for="instituicao"> Instituição: <span class="obrigatorio" aria-hidden="true">*</span> </label>
+            <input type="text" name="instituicao" id="instituicao" required>
+          </div>
+        </div>
+
+        <div class="linha">
+          <div class="campo">
+            <label for="data-inicio">Para o período de:<span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="date" name="data-inicio" id="data-inicio" class="campo-data" required>
+            <label for="data-fim">até:</label>
+            <input type="date" name="data-fim" id="data-fim" class="campo-data" required>,
+            <label for="periodo">Duração total em dias:</label>
+            <input type="number" name="periodo" id="periodo" readonly>
+
+            <div id="mensagemperiodo" class="quantidade"></div>
+          </div>
+        </div>
+
+        <div class="linha-dupla">
+          <div class="campo-medio">
+            <label for="local" title="Local onde o servidor irá realizar a ação">Cidade/UF/País: <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input name="local" id="local" required>
+          </div>
+
+          <div class="campo-nivel">
+            <p>Data que iniciou o Mestrado/Doutorado/Pós-Doutorado:<span class="obrigatorio" aria-hidden="true">*</span></p>
+            <label for="inicio-pos">
+              <input type="date" name="inicio-pos" class="campo-data" id="inicio-pos" required>
+            </label>
+          </div>
+        </div>
+
+
+
+      </fieldset>
+      <fieldset class="sectioncard">
+        <legend>III – DECLARAÇÃO:</legend>
+        <div class="linha">
+          <p> Nos Termos da INSTRUÇÃO NORMATIVA SGP-ENAP/SEDGG/ME Nº 21, DE 1º DE FEVEREIRO DE 2021, declaro que o afastamento de que trata esta solicitação inviabiliza o cumprimento de minha jornada semanal de trabalho: <span class="obrigatorio" aria-hidden="true">*</span></p>
+          <div class="campo-cargo">
+            <label for="declara-sim">
+              <input type="radio" name="declaracao" id="declara-sim" value="sim" required>Sim
+            </label>
+            <label for="declara-nao">
+              <input type="radio" name="declaracao" id="declara-nao" value="nao">Não
+            </label>
+          </div>
+        </div>
+        <div class="linha">
+          <p>Justificativa:</p>
+          <textarea class="espaco-maior" name="justif-servidor" id="justif-servidor" required></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="sectioncard">
+        <legend>IV – COMPROMISSOS DO(A) REQUERENTE QUANTO AO AFASTAMENTO INTEGRAL</legend>
+        <div class="linha">
+          <P> Leia e assinale cada uma das informações a seguir, para enviar a solicitação:</P>
+        </div>
+        <div>
+          <div class="acoes-compromisso">
+            <label for="validacao-portaria"><span class="obrigatorio" aria-hidden="true">*</span>
+              <input type="checkbox" name="validacao" id="validacao-portaria" value="portaria">
+              Estou ciente das normas que regem o afastamento integral, inclusive quanto à obrigatoriedade de aguardar em exercício a autorização do afastamento, que ocorrerá a partir da data do respectivo ato de concessão (Portaria)
+            </label>
+          </div>
+          <div class="acoes-compromisso">
+            <label for="validacao-transporte"><span class="obrigatorio" aria-hidden="true">*</span>
+              <input type="checkbox" name="validacao" id="validacao-transporte" value="transporte">
+              Estou ciente que, caso eu seja beneficiário de auxílio transporte, deverei cancelar via SouGov antes do meu afastamento, encaminhando o comprovante de cancelamento à CGP do meu Campus ou Coordenação de Concessões (Reitoria) sob pena de reposição ao erário dos valores recebidos após o início do afastamento.
+            </label>
+          </div>
+          <div class="acoes-compromisso">
+            <label for="validacao-fgcd"><span class="obrigatorio" aria-hidden="true">*</span>
+              <input type="checkbox" name="validacao" id="validacao-fgcd" value="fgcd">
+              Estou ciente que, caso eu exerça Função Gratificada ou Cargo de Direção, deverei ser dispensado ou exonerado antes de solicitar o afastamento à CGP/Concessões.
+            </label>
+          </div>
+          <div class="acoes-compromisso">
+            <label for="validacao-pedagio"><span class="obrigatorio" aria-hidden="true">*</span>
+              <input type="checkbox" name="validacao" id="validacao-pedagio" value="pedagio">
+              <strong> Terei que permanecer pelo mesmo tempo do afastamento em exercício, a contar do término do afastamento integral, assim como para novo afastamento integral para participar de programa de pós-graduação stricto sensu, nos termos da legislação e normativas vigentes à época da análise e concessão.</strong>
+            </label>
+          </div>
+          <div class="acoes-compromisso">
+            <label for="validacao-custos"><span class="obrigatorio" aria-hidden="true">*</span>
+              <input type="checkbox" name="validacao" id="validacao-custos" value="custos">
+              Os custos diretos ou indiretos com inscrição, deslocamento, hospedagem e realização da pós-graduação são de minha total responsabilidade.
+            </label>
+          </div>
+          <div class="acoes-compromisso">
+            <label for="validacao-falsidade"><span class="obrigatorio" aria-hidden="true">*</span>
+              <input type="checkbox" name="validacao" id="validacao-falsidade" value="falsidade">
+              Estou ciente de que a falsidade nas informações constantes deste documento implicará nas penalidades cabíveis de acordo com a legislação vigente.
+            </label>
+          </div>
+          <div class="acoes-compromisso">
+            <label for="validacao-veracidade"><span class="obrigatorio" aria-hidden="true">*</span>
+              <input type="checkbox" name="validacao" id="validacao-veracidade" value="veracidade">
+              Declaro que o requerido neste formulário expressa a verdade, assumindo inteira responsabilidade pelas
+              informações prestadas e a autenticidade das cópias dos documentos que devem ser anexadas a esta solicitação.
+            </label>
+          </div>
+
+          <div class="acoes-compromisso">
+            <label for="validacao-link-chefia"><span class="obrigatorio" aria-hidden="true">*</span>
+              <input type="checkbox" name="validacao" id="validacao-link-chefia" value="link">
+              <strong>Estou ciente de que, após o envio da solicitação, receberei em meu e-mail institucional o link para registro da manifestação da chefia imediata, sendo minha responsabilidade o envio deste para a minha chefia.</strong>
+            </label>
+          </div>
+          <div class="acoes-compromisso">
+            <label for="validacao-link-termo"><span class="obrigatorio" aria-hidden="true">*</span>
+              <input type="checkbox" name="validacao" id="validacao-link-termo" value="termo">
+              <strong>Estou ciente de que, juntamente com o PDF final, contendo todas as manifestações necessárias, que receberei para ciência em meu e-mail institucional, também receberei o link para preenchimento do Termo de Compromisso, o qual deverei ler com atenção, registrar ciência e encaminhar à CGP ou à Coordenação de Concessões (servidores da Reitoria), juntamente com o atestado de matrícula ou carta de aceite, o quanto antes, para contribuir com a celeridade do processo.</strong>
+            </label>
+          </div>
+          <div class="acoes-compromisso">
+            <label for="assinaturas"><span class="obrigatorio" aria-hidden="true">*</span>
+              <input type="checkbox" name="validacao" id="assinaturas" value="assinaturas">
+              <strong>Estou ciente de que, mesmo com o preenchimento do formulário, do Termo de Compromisso e as manifestações subsequentes e necessárias da Chefia, Direção e CIS/CPPD, as assinaturas ainda deverão ser coletadas via SIPAC pela CGP ou Coordenação de Concessões (servidores da Reitoria), na abertura do processo, para que tenham a devida validade.</strong>
+            </label>
+          </div>
+        </div>
+      </fieldset>
+
+      <p class="aviso-obrigatorios">
+        Os campos marcados com <span class="obrigatorio">*</span> são obrigatórios.
+      </p>
+      <fieldset class="sectioncard">
+        <legend>V - INTERESSE DO AFASTAMENTO PARA A INSTITUIÇÃO<span class="obrigatorio" aria-hidden="true">*</span></legend>
+
+        <div class="linha">
+          <p>Nos termos do § 3º do art. 22 do Decreto nº 9.991, de 28/08/2019, o afastamento para a participação do
+            servidor interessado está alinhado à área de atribuição de seu cargo efetivo e/ou à área de competências da sua
+            unidade de exercício, conforme descrição a seguir:</p>
+        </div>
+        <div class="linha">
+          <textarea class="espaco-maior" name="interesse-institucional" id="interesse-institucional" required></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="sectioncard">
+        <legend>VI - DESCRIÇÃO E REDISTRIBUIÇÃO DAS TAREFAS DESEMPENHADAS PELO REQUERENTE<span class="obrigatorio" aria-hidden="true">*</span></legend>
+        <div class="linha">
+          <p>Descreva sucintamente quais atividades são desempenhadas pelo (a) requerente e como estas atividades
+            serão redistribuídas entre os demais servidores do setor durante o afastamento do requerente:</p>
+        </div>
+        <div class="linha">
+          <textarea class="espaco-maior" name="redistribuicao-tarefas" id="redistribuicao-tarefas" required></textarea>
+        </div>
+      </fieldset>
+      <fieldset class="sectioncard">
+        <legend>VII - MANIFESTAÇÃO DA CHEFIA IMEDIATA<span class="obrigatorio" aria-hidden="true">*</span></legend>
+
+        <div class="manifestacao">
+          <div>
+            <input type="radio" name="manifestacao" id="deacordo" value="sim" required>
+            <label for="deacordo"> De acordo com a solicitação </label>
+          </div>
+          <div>
+            <input type="radio" name="manifestacao" id="contra" value="nao">
+            <label for="contra"> Não estou de acordo com a solicitação </label>
+          </div>
+        </div>
+        <div class="linha">
+          <div>
+            <label for="observacao-chefia">Observações ou justificativa da manifestação da chefia (opcional):</label>
+            <textarea class="espaco-maior" name="observacao-chefia" id="observacao-chefia"></textarea>
+          </div>
+          <div class="linha">
+            <p class="obs">A manifestação da chefia é opcional quanto à apresentação de observações, salvo em caso de não concordância.</p>
+          </div>
+        </div>
+        <div class="linha-dupla">
+          <div class="campo-inline">
+            <label for="chefia-manifestacao">
+              Nome da Chefia imediata:<span class="obrigatorio" aria-hidden="true">*</span>
+            </label>
+            <input type="text" name="chefia-manifestacao" id="chefia-manifestacao" required>
+          </div>
+          <div>
+            <label for="data-manifestacao-chefia">Data: </label>
+            <input class="campo-data" type="date" name="data-manifestacao-chefia" id="data-manifestacao-chefia" readonly>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="sectioncard">
+        <legend>VIII - MANIFESTAÇÃO DA DIREÇÃO GERAL DO CAMPUS OU PRÓ-REITORIA<span class="obrigatorio" aria-hidden="true">*</span></legend>
+        <div class="manifestacao">
+          <div>
+            <input type="radio" name="manifestacao-2instancia" id="deacordo-2instancia" value="sim" required>
+            <label for="deacordo-2instancia"> De acordo com a solicitação </label>
+          </div>
+          <div>
+            <input type="radio" name="manifestacao-2instancia" id="contra-2instancia" value="nao">
+            <label for="contra-2instancia"> Não estou de acordo com a solicitação </label>
+          </div>
+        </div>
+        <div class="linha">
+          <div>
+            <label for="observacao-2instancia"> Observações ou justificativa da manifestação da Direção Geral ou Pró-Reitoria:</label>
+            <textarea class="espaco-maior" name="observacao-2instancia" id="observacao-2instancia"></textarea>
+          </div>
+          <div class="linha">
+            <p class="obs">A manifestação da Direção Geral ou Pró-Reitoria é opcional quanto à apresentação de observações, salvo em caso de não concordância.</p>
+          </div>
+        </div>
+        <div class="linha-dupla">
+          <div class="campo-inline">
+            <label for="2instancia-manifestacao">
+              Nome do (a) Diretor(a) Geral ou Pró-Reitor(a):<span class="obrigatorio" aria-hidden="true">*</span>
+            </label>
+            <input type="text" name="2instancia-manifestacao" id="2instancia-manifestacao" required>
+          </div>
+          <div>
+            <label for="data-2instancia">Data: </label>
+            <input class="campo-data" type="date" name="data-2instancia" id="data-2instancia" readonly>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="sectioncard">
+        <legend id="legend-comissao">IX - PARECER DA CIS/CPPD<span class="obrigatorio" aria-hidden="true">*</span></legend>
+        <div class="manifestacao">
+          <div>
+            <input type="radio" name="parecer-comissao" id="deacordo-comissao" value="sim" required>
+            <label for="deacordo-comissao">
+              De acordo com a solicitação
+            </label>
+          </div>
+          <div>
+            <input type="radio" name="parecer-comissao" id="contra-comissao" value="nao">
+            <label for="contra-comissao">
+              Não estou de acordo com a solicitação
+            </label>
+          </div>
+        </div>
+        <div class="linha">
+          <div>
+            <label for="observacao-comissao">
+              Parecer da Comissão:
+              <span class="obrigatorio" aria-hidden="true">*</span>
+            </label>
+
+            <textarea class="espaco-maior" name="observacao-comissao" id="observacao-comissao" required></textarea>
+
+          </div>
+          <div class="linha-dupla">
+            <div class="campo-inline">
+              <label for="responsavel-comissao">
+                Nome do Representante da Comissão:<span class="obrigatorio" aria-hidden="true">*</span>
+              </label>
+              <input type="text" name="responsavel-comissao" id="responsavel-comissao" required>
+            </div>
+            <div>
+              <label for="data-comissao">Data: </label>
+              <input class="campo-data" type="date" name="data-comissao" id="data-comissao" readonly>
+            </div>
+          </div>
+      </fieldset>
+      <div class="instrucoes-comissao">
+        <h3>ATENÇÃO</h3>
+        <p>
+          <strong>NÃO imprima ou salve esta página.</strong>
+          Após preencher os campos obrigatórios, clique em
+          <strong>“Enviar”</strong>. O envio somente será concluído quando todos os campos
+          obrigatórios estiverem devidamente preenchidos.
+        </p>
+
+        <p>
+          Ao clicar em "Enviar", um PDF final - com todas as manifestações, incluindo o parecer da CIS/CPPD - será gerado e encaminhado automaticamente à unidade de gestão de pessoas responsável pela continuidade
+          do procedimento. O servidor receberá uma cópia para ciência.
+        </p>
+      </div>
+
+      <div class="submit">
+        <input type="submit" id="envio" class="btn-submit" value="Enviar">
+
+
+
+      </div>
+
+    </form>
+  </section>
+
+  <footer class="rodape">
+
+    <img src="../../../assets/logo_ifc.png" class="logoifc" alt="Logo IFC">
+
+    <div class="endereco">
+
+      <p>Rua das Missões, 100</p>
+      <p>Bairro: Ponta Aguda</p>
+      <p>Blumenau-SC</p>
+      <p>CEP: 89.051-000</p>
+    </div>
+
+  </footer>
+
+
+
+
+
+
+  <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+</body>
+
+</html>

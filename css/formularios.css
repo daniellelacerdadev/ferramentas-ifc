@@ -1,8 +1,6 @@
 /*-- Formulário de Reserva de vaga para Licença Capacitação --*/
 
-p {
-  margin: 10px;
-}
+
 
 .sectioncard {
   margin: 30px;
@@ -22,20 +20,21 @@ legend {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0 15px;
-    margin: 15px;
+    margin: 20px;
 }
 
 .linha-tripla {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 0 10px;
-  margin: 15px;
+  margin: 20px;
 }
 
 .linha, .quantidade, .acoes {
   display: block;
   margin: 20px;
 }
+
 
 .sub-acao {
   display: block;
@@ -52,7 +51,6 @@ legend {
   margin: 5px 20px;
 }
 
-
 .campo input,
 .campo select, 
 .campo-intersticio input {
@@ -63,7 +61,37 @@ legend {
   background-color: var(--cor-fundo-input);
   border: 1px solid var(--cor-verde-principal-hover);
 }
+.campo-nivel,
+.campo-cargo  {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-left: 0;
+  padding-left: 0;
+}
 
+.campo-nivel p,
+.campo-cargo p {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+}
+
+.campo-nivel label, 
+.campo-cargo label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+}
+
+.campo-nivel input[type="radio"],
+.campo-cargo input[type="radio"] {
+    margin: 0;
+}
 
  .campo input:focus-visible,
  .campo select:focus-visible {
@@ -199,6 +227,10 @@ legend {
   box-shadow: 0 0 6px rgba(41, 110, 56, .3);
 }
 
+.progresso-compromissos {
+  margin-left: 30px;
+}
+
 .razao {
   display: inline;
 }
@@ -218,6 +250,16 @@ legend {
   font-weight: 600;
 }
 
+.lista-alfa {
+  list-style-type: lower-alpha;
+  margin-top: 10px;
+  line-height: 1.3rem;
+}
+
+.lista-alfa li::marker {
+   content: counter(list-item, lower-alpha) ") ";
+}
+
 .instrucoes {
   margin: 30px;
   width: 70%;
@@ -228,14 +270,18 @@ legend {
   border-radius: 8px;
 }
 
-.instrucoes h4, .instrucoes-chefia h3, .instrucoes-chefia h5 {
+.instrucoes h4, .instrucoes-chefia h3, .instrucoes-chefia h5,
+.instrucoes-2instancia h3, .instrucoes-2instancia h5,
+.instrucoes-comissao h3, .instrucoes-comissao h5 {
   padding-top: 15px;
   margin-top: 10px;
   font-weight: 700;
   text-align: center;
 }
 
-.instrucoes-chefia {
+.instrucoes-chefia,
+.instrucoes-2instancia,
+.instrucoes-comissao {
   margin: 30px;
   line-height: 1.6;
   border: 1px solid var(--cor-verde-principal);
@@ -256,7 +302,8 @@ legend {
   margin-top: 20px;
 }
 
-.importante p, .instrucoes p, .instrucoes-chefia p {
+.importante p, .instrucoes p, .instrucoes-chefia p,
+.instrucoes-2instancia p, .instrucoes-comissao p {
   font-size: 1rem;
   padding: 10px;
 }
