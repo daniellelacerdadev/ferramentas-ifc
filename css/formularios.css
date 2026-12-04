@@ -53,7 +53,8 @@ legend {
 
 .campo input,
 .campo select, 
-.campo-intersticio input {
+.campo-intersticio input,
+.campo-termo {
   border-radius: 8px;
   margin-left: 3px;
   padding: 3px;
@@ -94,7 +95,9 @@ legend {
 }
 
  .campo input:focus-visible,
- .campo select:focus-visible {
+ .campo select:focus-visible,
+ .campo-termo input:focus-visible,
+ .campo-termo select:focus-visible {
    border-radius: 8px;
    margin-left: 3px;
    border: 2px solid var(--cor-verde-principal-hover);
@@ -126,7 +129,8 @@ legend {
    box-shadow: 0 0 6px rgba(41, 110, 56, .3);
 }
 
-.campo-grande input {
+.campo-grande input,
+.campo-gdtermo {
   display: inline-block;
   text-align: left;
   margin-left: 3px;
@@ -142,7 +146,8 @@ legend {
   white-space: pre-wrap;
 }
 
-.campo-grande input:focus-visible {
+.campo-grande input:focus-visible,
+.campo-gdtermo:focus-visible {
   border: 2px solid var(--cor-verde-principal-hover);
   border-radius: 8px;
   padding: 3px;
@@ -151,7 +156,8 @@ legend {
   box-shadow: 0 0 6px rgba(41, 110, 56, .3);
 }
 
-.campo-medio input {
+.campo-medio input,
+.campo-mdtermo {
   display: inline-block;
   text-align: left;
   margin-left: 3px;
@@ -167,7 +173,8 @@ legend {
   white-space: pre-wrap;
 }
 
-.campo-medio input:focus-visible {
+.campo-medio input:focus-visible, 
+.campo-mdtermo:focus-visible {
   border: 2px solid var(--cor-verde-principal-hover);
   border-radius: 8px;
   padding: 3px;
@@ -200,6 +207,8 @@ legend {
   box-shadow: 0 0 6px rgba(41, 110, 56, .3);
 }
 
+
+
 .espaco-maior {
   display: block;
   text-align: left;
@@ -227,8 +236,113 @@ legend {
   box-shadow: 0 0 6px rgba(41, 110, 56, .3);
 }
 
+/* DIMENSIONAMENTO DOS CAMPOS DO AFASTAMENTO INTEGRAL */
+
+#form-afastamento-integral #nome,
+#form-afastamento-integral #chefia {
+    width: 400px;
+    max-width: 100%;
+}
+
+#form-afastamento-integral #email,
+#form-afastamento-integral #email-chefia {
+    width: 300px;
+    max-width: 100%;
+}
+
+#form-afastamento-integral #matricula {
+    width: 110px;
+}
+
+#form-afastamento-integral #campo-cargotae {
+    flex-basis: 100%;
+}
+
+#form-afastamento-integral #cargo {
+    width: 350px;
+    max-width: 100%;
+}
+
+#form-afastamento-integral #campo-cargotae:empty {
+    display: none;
+}
+
+#campo-unidadm {
+    min-width: 0;
+}
+
+#campo-unidadm select {
+    width: 100%;
+    max-width: 100%;
+}
+
+#campo-unidadm:empty {
+    display: none;
+}
+
+#form-afastamento-integral .campo input[type="radio"] + label {
+    margin-right: 15px;
+}
+
+/* CAMPOS DINÂMICOS DOS AFASTAMENTOS ANTERIORES */
+
+#dadoslicencapedagio:not(:empty),
+#dadosafastpedagio:not(:empty),
+#dadoslippedagio:not(:empty) {
+    margin-top: 15px;
+}
+
+#dadosafastpedagio .campo + .campo {
+    margin-top: 10px;
+}
+
+#dadoslicencapedagio label,
+#dadosafastpedagio label,
+#dadoslippedagio label {
+    display: block;
+}
+
+/* DIMENSIONAMENTO DOS DADOS DO AFASTAMENTO */
+
+#form-afastamento-integral #nome-pos,
+#form-afastamento-integral #instituicao {
+    width: 450px;
+    max-width: 100%;
+}
+
+#form-afastamento-integral #periodo {
+    width: 90px;
+}
+
+#form-afastamento-integral #justif-servidor {
+    width: 100%;
+    max-width: 100%;
+    min-height: 120px;
+    box-sizing: border-box;
+}
+
+/* BARRA DE PROGRESSO DO TERMO DE COMPROMISSO */
+
 .progresso-compromissos {
-  margin-left: 30px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #fff;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.progresso-compromissos p {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.progresso-compromissos progress {
+    width: 100%;
+    display: block;
 }
 
 .razao {

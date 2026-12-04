@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" 
+    integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" 
+    crossorigin="anonymous">
+     <!-- Estilo customizado -->
+    <link rel="stylesheet" type="text/css" href="../../../css/geral.css">
+    <link rel="stylesheet" type="text/css" href="../../../css/formularios.css">
+
+     <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/1e631c2bc0.js" crossorigin="anonymous"></script>
+  
+  <title>TERMO DE COMPROMISSO</title>
+</head>
+
+<body>
+  <header class="cabecalho">
+
+    <div class="logo">
+      <img src="../../../assets/logo_gov.png"  alt="Logo do governo e dados do órgão de emissão" class="logo-home">
+    </div>
+
+    <nav>
+      <a
+        href="../../../index.html"
+        class="btn btn-outline-rosa">
+
+          Voltar ao Menu Principal
+
+      </a>
+    </nav>
+  </header>
+
+  <section>
+    <h3>TERMO DE COMPROMISSO E RESPONSABILIDADE RELATIVO AO AFASTAMENTO INTEGRAL PARA PÓS-GRADUAÇÃO STRICTO SENSU</h3>
+    <h6>Baseado na legislação federal vigente, bem como na Resolução nº 35/2025 – CONSUPER/IFC</h6>
+     
+    <p class="aviso-obrigatorios">
+  Os campos marcados com <span class="obrigatorio">*</span> são obrigatórios.
+   </p>
+
+    <form id="form-termo-compromisso" novalidate>
+      <fieldset class="sectioncard">
+      <legend> DADOS PESSOAIS, FUNCIONAIS E DO AFASTAMENTO INTEGRAL DO(A) REQUERENTE</legend>
+      <div class="linha">
+        <div class="campo-cargo">
+          <p> Carreira:<span class="obrigatorio" aria-hidden="true">*</span>
+          </p>
+
+              <label for="cargo-docente">
+                 <input type="radio" name="tipo-cargo" id="cargo-docente" value="docente" required>
+                       Professor EBTT
+              </label>
+
+              <label for="cargo-tae">
+                <input type="radio" name="tipo-cargo" id="cargo-tae" value="tae">
+                     Técnico-Administrativo em Educação – TAE
+              </label>
+        </div>
+      </div>
+        <div class="linha">
+              <p>  Pelo presente TERMO DE COMPROMISSO E RESPONSABILIDADE, eu, <label for="nome"><input class="campo-gdtermo" type="text" name="nome" id="nome" aria-label="Nome do servidor" required><span class="obrigatorio" aria-hidden="true">*</span></label> abaixo-assinado(a), pertencente ao quadro de servidores efetivos do Instituto Federal Catarinense (IFC), ocupante do cargo de
+              <label for="cargo"><input class="campo-gdtermo" type="text" name="cargo" id="cargo" aria-label="Cargo do servidor"
+           required><span class="obrigatorio" aria-hidden="true">*</span></label>, matrícula SIAPE nº <label for="matricula"><input class="campo-termo" name="matricula" id="matricula" maxlength="7" inputmode="numeric" aria-label="Matrícula SIAPE" required><span class="obrigatorio" aria-hidden="true">*</span></label>,
+              CPF nº <label for="cpf"><input class="campo-termo" type="text" name="cpf" id="cpf" maxlength="14" inputmode="numeric" aria-label="CPF do servidor" required><span class="obrigatorio" aria-hidden="true">*</span></label>, com ingresso no IFC em <label for="data-ifc"><input class="campo-data" type="date" name="data-ifc" id="data-ifc" aria-label="Data de ingresso no IFC" required><span class="obrigatorio" aria-hidden="true">*</span></label>, lotado(a) no  <label for="lotacao">
+             <select class="campo-termo" name="lotacao" id="lotacao" aria-label="unidade de lotação" required>
+              <option value="" disabled selected>Selecione uma unidade</option>
+              <option value="abelardo-luz">Campus Abelardo Luz</option>
+              <option value="araquari">Campus Araquari</option>
+              <option value="blumenau">Campus Blumenau</option>
+              <option value="brusque">Campus Brusque</option>
+              <option value="camboriu">Campus Camboriú</option>
+              <option value="concordia">Campus Concórdia</option>
+              <option value="fraiburgo">Campus Fraiburgo</option>
+              <option value="ibirama">Campus Ibirama</option>
+              <option value="luzerna">Campus Luzerna</option>
+              <option value="rio-do-sul">Campus Rio do Sul</option>
+              <option value="sao-bento">Campus São Bento do Sul</option>
+              <option value="sao-francisco">Campus São Francisco do Sul</option>
+              <option value="santa-rosa">Campus Santa Rosa do Sul</option>
+              <option value="sombrio">Campus Sombrio</option>
+              <option value="videira">Campus Videira</option>
+              <option value="reitoria">Reitoria Administrativa</option>
+            </select><span class="obrigatorio" aria-hidden="true">*</span></label>, localizado(a) no  <label for="exercicio">
+            <select class="campo-termo" name="exercicio" id="exercicio"  aria-label="unidade de exercicio" required>
+              <option value="" disabled selected>Selecione uma unidade</option>
+              <option value="abelardo-luz">Campus Abelardo Luz</option>
+              <option value="araquari">Campus Araquari</option>
+              <option value="blumenau">Campus Blumenau</option>
+              <option value="brusque">Campus Brusque</option>
+              <option value="camboriu">Campus Camboriú</option>
+              <option value="concordia">Campus Concórdia</option>
+              <option value="fraiburgo">Campus Fraiburgo</option>
+              <option value="ibirama">Campus Ibirama</option>
+              <option value="luzerna">Campus Luzerna</option>
+              <option value="rio-do-sul">Campus Rio do Sul</option>
+              <option value="sao-bento">Campus São Bento do Sul</option>
+              <option value="sao-francisco">Campus São Francisco do Sul</option>
+              <option value="santa-rosa">Campus Santa Rosa do Sul</option>
+              <option value="sombrio">Campus Sombrio</option>
+              <option value="videira">Campus Videira</option>
+              <option value="reitoria">Reitoria Administrativa</option>
+            </select><span class="obrigatorio" aria-hidden="true">*</span></label>, considerando a minha solicitação de afastamento integral no período de<label for="data-inicio"><input class="campo-data" type="date" name="data-inicio" id="data-inicio" aria-label="Data de início do afastamento" required><span class="obrigatorio" aria-hidden="true">*</span></label> a <label for="data-fim"><input class="campo-data" type="date" name="data-fim" id="data-fim" aria-label="Data de término do afastamento" required><span class="obrigatorio" aria-hidden="true">*</span></label>, totalizando <label for="periodo"><input class="campo-termo" type="number" name="periodo" id="periodo" aria-label="Duração do afastamento em dias" readonly></label> dias, para cursar programa de pós-graduação stricto sensu em <label for="nome-pos"><input class="campo-gdtermo" name="nome-pos" id="nome-pos" aria-label="Nome do programa de pós-graduação" required><span class="obrigatorio" aria-hidden="true">*</span></label>, em nível de <label for="nivel-mestrado"><span class="obrigatorio" aria-hidden="true">*</span>
+                  <input type="radio" name="nivel" id="nivel-mestrado" value="mestrado" required>
+                    Mestrado
+                </label>
+
+                <label for="nivel-doutorado">
+                  <input type="radio" name="nivel" id="nivel-doutorado" value="doutorado">
+                    Doutorado
+                  </label>
+
+                <label for="nivel-posdoutorado">
+                  <input type="radio" name="nivel" id="nivel-posdoutorado" value="posdoutorado">
+                   Pós-Doutorado
+                  </label>
+                   na instituição de ensino superior denominada <label for="instituicao"><input class="campo-mdtermo" type="text" name="instituicao" id="instituicao" aria-label="Nome da instituição de ensino" required><span class="obrigatorio" aria-hidden="true">*</span></label> com sede em  <label for="local"><input class="campo-mdtermo" type="text" name="local" id="local" aria-label="Local da realização do programa" required><span class="obrigatorio" aria-hidden="true">*</span></label> assumo, voluntariamente, o compromisso de respeitar o disposto na Lei nº 8.112/1990, no Decreto nº 9.991/2019 (alterado pelo Decreto nº 10.506/2020) e na Resolução nº 35/2025 - CONSUPER/IFC, bem como cumprir os seguintes termos:
+             </p>
+            </div>
+       
+
+      </fieldset>
+
+      <div class="progresso-compromissos">
+          <p id="texto-progresso" aria-live="polite">
+                0 de 0 compromissos assinalados (0%)
+          </p>
+
+            <progress id="barra-progresso" value="0" max="100" aria-label="Progresso de leitura e aceite dos compromissos">
+            </progress>
+        </div>
+       
+      <!-- SEÇÕES DO TERMO GERADAS DINAMICAMENTE -->
+          <div id="secoes-termo"></div>
+      
+       <div class="instrucoes">
+
+      <h4>GERAÇÃO DO TERMO DE COMPROMISSO</h4>
+
+      <p>
+        Após preencher todos os dados e assinalar os
+        compromissos aplicáveis à sua carreira, clique em
+        <strong>“Gerar Termo de Compromisso em PDF”</strong>.
+      </p>
+
+      <p>
+        Confira as informações constantes no documento gerado.
+        O Termo deverá ser assinado eletronicamente via SIPAC,
+        quando da instrução do processo administrativo.
+    </p>
+
+        <p>
+          Os dados preenchidos neste formulário não serão
+          armazenados pelo sistema nem encaminhados
+          automaticamente à Gestão de Pessoas.
+        </p>
+
+    </div>
+         
+      
+      <div id="mensagem-sucesso"></div>
+      <div id="mensagem-erros" class="mensagem-erros" role="alert" hidden></div>
+
+        <div class="submit">
+
+          <button type="submit" id="enviar-termo" class="btn-submit" disabled>
+               Gerar Termo de Compromisso em PDF
+          </button>
+        </div>
+      
+    </form>
+  </section>
+
+  <footer class="rodape">
+
+          <img src="../../../assets/logo_ifc.png" class="logoifc"  alt="Logo IFC">
+
+          <div class="endereco">  
+
+           <p>Rua das Missões, 100</p>
+           <p>Bairro: Ponta Aguda</p>
+           <p>Blumenau-SC</p>
+           <p>CEP: 89.051-000</p>
+          </div>
+
+       </footer>
+
+
+
+
+
+
+       <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="../../../js/ai-manifestacoes-comum.js" defer></script>
+    <script src="../../../js/ai-textos-termo.js" defer></script>
+    <script src="../../../js/gerar-pdf-termo.js" defer></script>
+    <script src="../../../js/ai-termo-comum.js" defer></script>
+    <script src="../../../js/ai-termo-manual.js" defer></script>
+
+</body>
+</html>

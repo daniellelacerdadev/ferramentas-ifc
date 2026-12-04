@@ -126,8 +126,8 @@
               <option value="videira">Campus Videira</option>
               <option value="reitoria">Reitoria Administrativa</option>
             </select>
-             <div id="campo-unidadm"></div>
           </div>
+          <div id="campo-unidadm"></div>
          
           
         </div>
@@ -162,7 +162,7 @@
             <label for="transporte-nao"> Não</label>
             <input type="radio" name="auxilio-transporte" id="transporte-sim" value="sim">
             <label for="transporte-sim"> Sim</label>
-             <div id="mensagem-transporte"></div>
+             <div id="mensagem-transporte" aria-live="polite"></div>
           </div>
          
         </div>
@@ -174,9 +174,9 @@
             <input type="radio" name="licenca-anterior" id="licenca-sim" value="sim">
             <label for="licenca-sim"> Sim</label>
 
-           <div id="dadoslicencapedagio" class="quantidade"></div>
+           <div id="dadoslicencapedagio"></div>
 
-           <div id="mensagemlicencapedagio" class="quantidade"></div>
+           <div id="mensagemlicencapedagio" aria-live="polite"></div>
           </div>
         
          
@@ -187,8 +187,8 @@
             <label for="afastamento-nao"> Não</label>
             <input type="radio" name="afastamento-anterior" id="afastamento-sim" value="sim">
             <label for="afastamento-sim"> Sim</label>
-           <div id="dadosafastpedagio" class="quantidade"></div>
-           <div id="mensagemafastpedagio" class="quantidade"></div>
+           <div id="dadosafastpedagio"></div>
+           <div id="mensagemafastpedagio" aria-live="polite"></div>
           </div>    
 
           <div class="campo">
@@ -253,7 +253,7 @@
            <label for="periodo">Duração total em dias:</label>
             <input type="number" name="periodo" id="periodo" readonly>
             
-            <div id="mensagemperiodo" class="quantidade"></div>
+            <div id="mensagemperiodo" aria-live="polite"></div>
           </div>
         </div>
   
@@ -290,7 +290,7 @@
           </div>
           <div id="mensagemdeclaracao" aria-live="polite"></div>
            <div class="linha">    
-            <p>Justificativa:</p>
+            <p>Justificativa:<span class="obrigatorio" aria-hidden="true">*</span></p>
             <textarea class="espaco-maior" name="justif-servidor" id="justif-servidor" required></textarea>
           </div>
       </fieldset>
@@ -376,17 +376,20 @@
             para registro da manifestação.
           </p>
 
-          <p>
-           Após a manifestação da chefia, o documento será encaminhado automaticamente para manifestação da Direção do Campus ou Pró-Reitoria/Direção Executiva e, em seguida, da mesma forma para o e-mail do CIS/CPPD relacionado à unidade de exercício do servidor requerente, e finalmente, à unidade de gestão de pessoas responsável pela continuidade do procedimento, com todas as manifestações obrigatórias. </p>
+          <p>        
+            A partir do registro da manifestação da chefia imediata, a tramitação será automatizada. O requerimento será
+            encaminhado à Direção do Campus, à Pró-Reitoria ou ao  Gabinete do Reitor, conforme a unidade de exercício
+            do servidor. Em seguida, será encaminhado à CIS ou à CPPD, conforme a carreira do requerente, e, finalmente, à unidade de Gestão de Pessoas responsável pela continuidade do procedimento, contendo todas as manifestações obrigatórias.
+           </p>
 
            <p>
-            Você receberá uma cópia para ciência, junto com um link para preenchimento do Termo de Compromisso, no qual deverá ser lido com atenção, preenchido e encaminhado o quanto antes, após recebê-lo em seu e-mail, para a CGP do seu campus ou para a Coordenação de Concessões, se estiver localizado na Reitoria.
+             Você receberá uma cópia do requerimento para ciência, juntamente com um link para preenchimento do Termo de Compromisso. Leia atentamente o Termo, registre sua ciência e, após recebê-lo em seu e-mail institucional, encaminhe-o, juntamente com o atestado de matrícula ou carta de aceite, à CGP do seu Campus ou à Coordenação de Concessões, caso esteja em exercício na Reitoria, o quanto antes.
           </p>
         </div>
          <div class="importante">
            <span><img src="../../../assets/triangle-exclamation-solid-full.svg"> <h3>Importante</h3></span>       
             <p>                                 
-          Confira se seu e-mail institucional, sua unidade de exercício e - caso seja localizado na Reitoria - a Pró-Reitoria ou Diretoria Executiva na qual está localizado estão corretos antes de enviar a solicitação.  
+          Confira se o seu e-mail institucional, o e-mail da chefia imediata, a unidade de exercício e, caso esteja em exercício na Reitoria, a unidade administrativa selecionada estão corretos antes de enviar a solicitação.
            </p>
         </div>
       </fieldset> 
@@ -428,6 +431,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
    <script src="../../../js/gerar-pdf-afastamentointegral.js" defer></script>
    <script src="../../../js/form-afastamentointegral.js" defer></script>
+   
 
 </body>
 </html>

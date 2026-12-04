@@ -39,8 +39,8 @@
     <h5>Manifestação da Chefia Imediata</h5>
     <h6>(Lei nº 8.112/90, Decreto nº 9.991/2019 e Resolução CONSUPER nº 35/2025)</h6>
 
-    <form action="" novalidate>
-      <fieldset class="sectioncard">
+    <form id="form-manifestacao-chefia" action="" novalidate>
+      <fieldset class="sectioncard dados-requerente">"
         <legend>I – DADOS PESSOAIS E FUNCIONAIS DO(A) REQUERENTE</legend>
         <div class="linha-dupla">
           <div class="campo-grande">
@@ -195,7 +195,7 @@
         </div>
       </fieldset>
 
-      <fieldset class="sectioncard">
+      <fieldset class="sectioncard dados-requerente">
         <legend>II – DADOS DO AFASTAMENTO INTEGRAL</legend>
 
         <div class="quantidade">
@@ -266,7 +266,7 @@
 
 
       </fieldset>
-      <fieldset class="sectioncard">
+      <fieldset class="sectioncard dados-requerente">
         <legend>III – DECLARAÇÃO:</legend>
         <div class="linha">
           <p> Nos Termos da INSTRUÇÃO NORMATIVA SGP-ENAP/SEDGG/ME Nº 21, DE 1º DE FEVEREIRO DE 2021, declaro que o afastamento de que trata esta solicitação inviabiliza o cumprimento de minha jornada semanal de trabalho: <span class="obrigatorio" aria-hidden="true">*</span></p>
@@ -285,10 +285,10 @@
         </div>
       </fieldset>
 
-      <fieldset class="sectioncard">
+      <fieldset class="sectioncard dados-requerente">
         <legend>IV – COMPROMISSOS DO(A) REQUERENTE QUANTO AO AFASTAMENTO INTEGRAL</legend>
         <div class="linha">
-          <P> Leia e assinale cada uma das informações a seguir, para enviar a solicitação:</P>
+          <p>Compromissos registrados pelo(a) requerente no momento da solicitação:</p>
         </div>
         <div>
           <div class="acoes-compromisso">
@@ -397,7 +397,9 @@
         </div>
         <div class="linha">
           <div>
-            <label for="observacao-chefia">Observações ou justificativa da manifestação da chefia (opcional):</label>
+            <label for="observacao-chefia" id="rotulo-observacao-chefia">
+               Observações ou justificativa da manifestação da chefia (opcional):
+            </label>
             <textarea class="espaco-maior" name="observacao-chefia" id="observacao-chefia"></textarea>
           </div>
           <div class="linha">
@@ -419,7 +421,7 @@
           </div>
         </div>
       </fieldset>
-      <div id="mensagem-erros-chefia" class="mensagem-erros" hidden></div>
+      <div id="mensagem-erros-chefia" class="mensagem-erros" role="alert" hidden></div>
       <div class="instrucoes-chefia">
         <h3>ATENÇÃO</h3>
         <p>
@@ -436,7 +438,7 @@
       </div>
 
       <div class="submit">
-        <input type="submit" id="envio" class="btn-submit" value="Enviar">
+        <input type="submit" id="envio" class="btn-submit" value="Enviar" disabled>
 
 
 
@@ -468,6 +470,9 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+ <script src="../../../js/ai-manifestacoes-comum.js" defer></script>
+ <script src="../../../js/ai-dados-teste.js" defer></script>
+ <script src="../../../js/ai-manifestacaochefia.js" defer></script>
 
 
 </body>

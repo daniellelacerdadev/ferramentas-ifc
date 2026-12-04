@@ -228,7 +228,7 @@ function atualizarAuxilioTransporte() {
     if (transporteSim.checked) {
 
         mensagemTransporte.innerHTML = `
-            <p class="aviso">
+            <p class="mensagem-alerta">
                 <strong>Atenção!</strong> Você deverá solicitar
                 o cancelamento do auxílio-transporte e encaminhar
                 o comprovante da solicitação à Gestão de Pessoas
@@ -497,7 +497,7 @@ function calcularPedagioLicenca(tipo, idData, idMensagem) {
         if (nivel === "posdoutorado") {
 
             mensagem.innerHTML = `
-                <p class="informacao">
+                <p>
                     O interstício referente à Licença Capacitação
                     não se aplica ao afastamento para pós-doutorado.
                 </p>
@@ -527,7 +527,7 @@ function calcularPedagioLicenca(tipo, idData, idMensagem) {
     if (!dataFim || dataFim > hoje) {
 
         mensagem.innerHTML = `
-            <p class="erro">
+            <p class="mensagem-erro">
                 Informe uma data de término válida,
                 não posterior à data atual.
             </p>
@@ -546,7 +546,7 @@ function calcularPedagioLicenca(tipo, idData, idMensagem) {
     if (hoje < dataPedagio) {
 
         mensagem.innerHTML = `
-            <p class="aviso">
+            <p class="mensagem-alerta">
                 <strong>Atenção!</strong>
                 O interstício de ${anos} anos será cumprido,
                 em princípio, em
@@ -561,7 +561,7 @@ function calcularPedagioLicenca(tipo, idData, idMensagem) {
     } else {
 
         mensagem.innerHTML = `
-            <p class="confirmacao">
+            <p class="mensagem-ok">
                 O interstício de ${anos} anos encontra-se
                 cumprido, considerando a data informada
                 e sujeito à conferência da Gestão de Pessoas.
@@ -682,7 +682,7 @@ function calcularPedagioAfastamento() {
     if (!inicio || !fim || inicio > hoje || fim > hoje) {
 
         mensagemAfastamento.innerHTML = `
-            <p class="erro">
+            <p class="mensagem-erro">
                 Informe datas válidas, não posteriores
                 à data atual.
             </p>
@@ -696,7 +696,7 @@ function calcularPedagioAfastamento() {
     if (fim < inicio) {
 
         mensagemAfastamento.innerHTML = `
-            <p class="erro">
+            <p class="mensagem-erro">
                 A data de término do afastamento anterior
                 não pode ser anterior à data de início.
             </p>
@@ -762,7 +762,7 @@ function calcularPedagioAfastamento() {
     if (hoje < dataPedagio) {
 
         mensagemAfastamento.innerHTML = `
-            <p class="aviso">
+            <p class="mensagem-alerta">
                 <strong>Atenção!</strong><br>
 
                 Duração do afastamento anterior:
@@ -787,7 +787,7 @@ function calcularPedagioAfastamento() {
     } else {
 
         mensagemAfastamento.innerHTML = `
-            <p class="confirmacao">
+            <p class="mensagem-ok">
 
                 Duração do afastamento anterior:
                 <strong>${duracaoAnterior} dias.</strong><br>
@@ -861,7 +861,7 @@ function calcularDuracaoAfastamento() {
     if (!inicio || !fim) {
 
         mensagemPeriodo.innerHTML = `
-            <p class="erro">
+            <p class="mensagem-erro">
                 Informe datas válidas para o afastamento.
             </p>
         `;
@@ -873,7 +873,7 @@ function calcularDuracaoAfastamento() {
     if (fim < inicio) {
 
         mensagemPeriodo.innerHTML = `
-            <p class="erro">
+            <p class="mensagem-erro">
                 A data de término do afastamento não pode
                 ser anterior à data de início.
             </p>
@@ -906,7 +906,7 @@ const diasAntecedencia = calcularDiasEntreDatas(
 if (diasAntecedencia < 20) {
 
     mensagemPeriodo.innerHTML += `
-        <p class="erro">
+        <p class="mensagem-erro">
             <strong>Atenção!</strong>
             A solicitação deverá ser encaminhada com
             antecedência mínima de 20 dias em relação
@@ -922,7 +922,7 @@ if (diasAntecedencia < 20) {
 } else if (diasAntecedencia < 30) {
 
     mensagemPeriodo.innerHTML += `
-        <p class="aviso">
+        <p class="mensagem-alerta">
             <strong>Atenção ao prazo!</strong>
 
             Restam apenas
@@ -969,7 +969,7 @@ const dataMaxima = adicionarDias(
 if (fim > dataMaxima) {
 
     mensagemPeriodo.innerHTML += `
-        <p class="erro">
+        <p class="mensagem-erro">
             <strong>Atenção!</strong>
             O período solicitado ultrapassa o limite máximo
             de ${limiteMeses} meses para esta modalidade.
@@ -984,7 +984,7 @@ if (fim > dataMaxima) {
 } else {
 
     mensagemPeriodo.innerHTML += `
-        <p class="confirmacao">
+        <p class="mensagem-ok">
             O período solicitado está dentro do limite
             máximo de ${limiteMeses} meses previsto
             para esta modalidade.
@@ -1120,7 +1120,7 @@ function verificarTempoExercicio() {
     if (!ingresso || ingresso > hoje) {
 
         mensagemEstagioProbatorio.innerHTML = `
-            <p class="erro">
+            <p class="mensagem-erro">
                 Informe uma data de ingresso no IFC válida,
                 não posterior à data atual.
             </p>
@@ -1146,7 +1146,7 @@ function verificarTempoExercicio() {
     if (hoje < fimEstimadoProbatorio) {
 
         mensagemEstagioProbatorio.innerHTML += `
-            <p class="aviso">
+            <p class="mensagem-alerta">
                 <strong>Atenção!</strong>
                 Considerando a data de ingresso informada,
                 você ainda poderá estar em estágio probatório.
@@ -1156,7 +1156,7 @@ function verificarTempoExercicio() {
         if (cargo === "docente") {
 
             mensagemEstagioProbatorio.innerHTML += `
-                <p class="informacao">
+                <p>
                     Na hipótese de afastamento integral durante
                     o estágio probatório, sua contagem será
                     interrompida, sendo retomada após o retorno
@@ -1196,7 +1196,7 @@ function verificarTempoExercicio() {
     if (hoje < dataRequisito) {
 
         mensagemEstagioProbatorio.innerHTML += `
-            <p class="aviso">
+            <p class="mensagem-alerta">
                 <strong>Atenção!</strong>
                 O tempo mínimo de exercício exigido para
                 esta modalidade é de
@@ -1215,7 +1215,7 @@ function verificarTempoExercicio() {
     } else {
 
         mensagemEstagioProbatorio.innerHTML += `
-            <p class="confirmacao">
+            <p class="mensagem-ok">
                 O requisito de tempo mínimo de exercício
                 encontra-se cumprido, considerando a data
                 de ingresso informada.
@@ -1238,7 +1238,7 @@ function verificarTempoExercicio() {
 
 
     mensagemEstagioProbatorio.innerHTML += `
-        <p class="informacao">
+        <p>
             A conferência definitiva será realizada
             pelo setor de Concessões.
         </p>
@@ -1298,7 +1298,7 @@ function verificarAfastamentoProporcional(
         );
 
         mensagemEstagioProbatorio.innerHTML += `
-            <p class="aviso">
+            <p class="mensagem-alerta">
                 <strong>Afastamento proporcional:</strong>
 
                 Considerando o tempo de exercício informado
@@ -1323,7 +1323,7 @@ function verificarAfastamentoProporcional(
         if (fim > dataMaximaProporcional) {
 
             mensagemEstagioProbatorio.innerHTML += `
-                <p class="aviso">
+                <p class="mensagem-alerta">
                     <strong>Atenção!</strong>
                     O período solicitado ultrapassa o limite
                     proporcional estimado com base no seu
@@ -2007,7 +2007,7 @@ function atualizarDeclaracao() {
     if (declaraNao.checked) {
 
         mensagemDeclaracao.innerHTML = `
-            <p class="erro">
+            <p class="mensagem-erro">
                 <strong>Atenção!</strong>
 
                 Nos termos do art. 96-A, caput, da
@@ -2232,7 +2232,7 @@ function verificarInicioPosGraduacao() {
     if (inicioAfastamento < inicioPos) {
 
         mensagemInicioPos.innerHTML = `
-            <p class="erro">
+            <p class="mensagem-erro">
                 <strong>Atenção!</strong>
                 O afastamento integral não poderá iniciar
                 antes do início da pós-graduação.

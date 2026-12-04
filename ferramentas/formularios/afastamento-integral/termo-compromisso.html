@@ -45,10 +45,10 @@
    </p>
 
     <form id="form-termo-compromisso" novalidate>
-      <fieldset class="sectioncard">
+      <fieldset class="sectioncard dados-termo">
       <legend> DADOS PESSOAIS, FUNCIONAIS E DO AFASTAMENTO INTEGRAL DO(A) REQUERENTE</legend>
         <div class="linha">
-            <div class="campo-inline">
+            <div class="campo-medio">
               <p>  Pelo presente TERMO DE COMPROMISSO E RESPONSABILIDADE, eu, <label for="nome"><input type="text" name="nome" id="nome" aria-label="Nome do servidor" readonly></label> abaixo-assinado(a), pertencente ao quadro de servidores efetivos do Instituto Federal Catarinense (IFC), ocupante do cargo de
               <label for="tipo-cargo"><input type="text" name="tipo-cargo" id="tipo-cargo" aria-label="Cargo do servidor" readonly></label>, matrícula SIAPE nº <label for="matricula"><input  name="matricula" id="matricula" aria-label="Matrícula SIAPE" readonly></label>,
               CPF nº <label for="cpf"><input type="text" name="cpf" id="cpf" aria-label="CPF do servidor" readonly></label>, com ingresso no IFC em <label for="data-ifc"><input class="campo-data" type="date" name="data-ifc" id="data-ifc" aria-label="Data de ingresso no IFC" readonly></label>, lotado(a) no <label for="lotacao"><input type="text" name="lotacao" id="lotacao" aria-label="Unidade de lotação" readonly></label>, localizado(a) no <label for="exercicio"><input type="text" name="exercicio" id="exercicio" aria-label="Unidade de exercício" readonly></label>, considerando a minha solicitação de afastamento integral no período de<label for="data-inicio"><input class="campo-data" type="date" name="data-inicio" id="data-inicio" aria-label="Data de início do afastamento" readonly></label> a <label for="data-fim"><input class="campo-data" type="date" name="data-fim" id="data-fim" aria-label="Data de término do afastamento" readonly></label>, totalizando <label for="periodo"><input type="number" name="periodo" id="periodo" aria-label="Duração do afastamento em dias" readonly></label> dias, para cursar programa de pós-graduação stricto sensu em <label for="nome-pos"><input name="nome-pos" id="nome-pos" aria-label="Nome do programa de pós-graduação" readonly></label>, em nível de <label for="nivel"><input type="text" name="nivel" id="nivel" aria-label="Nível da pós-graduação" readonly></label> na instituição de ensino superior denominada <label for="instituicao"><input class="campo-inline" type="text" name="instituicao" id="instituicao" aria-label="Nome da instituição de ensino" readonly></label> com sede em  <label for="local"><input type="text" name="local" id="local" aria-label="Local da realização do programa" readonly></label> assumo, voluntariamente, o compromisso de respeitar o disposto na Lei nº 8.112/1990, no Decreto nº 9.991/2019 (alterado pelo Decreto nº 10.506/2020) e na Resolução nº 35/2025 - CONSUPER/IFC, bem como cumprir os seguintes termos:
@@ -56,7 +56,9 @@
             </div>
         </div>
 
-        <div class="progresso-compromissos">
+      </fieldset>
+
+      <div class="progresso-compromissos">
           <p id="texto-progresso" aria-live="polite">
                 0 de 0 compromissos assinalados (0%)
           </p>
@@ -64,286 +66,10 @@
             <progress id="barra-progresso" value="0" max="100" aria-label="Progresso de leitura e aceite dos compromissos">
             </progress>
         </div>
-
-      </fieldset>
        
-
-      <fieldset class="sectioncard">
-      <legend>I – SOBRE A AUTORIZAÇÃO E OS PRAZOS DO AFASTAMENTO</legend>
-
-        <div class="acoes-compromisso">
-          <label for="compromisso-prazos"><span class="obrigatorio" aria-hidden="true">*</span>
-            <input type="checkbox" name="compromissos" id="compromisso-prazos" value="prazos" required>
-            <strong>I -</strong> Respeitar os prazos máximos estabelecidos para o afastamento integral, de acordo com cada programa: <strong>mestrado: 24 meses; doutorado: 48 meses; e pós-doutorado: 12 meses.</strong>
-          </label>
-        </div>
-        <div class="acoes-compromisso">
-          <label for="compromisso-proporcional" class="somente-docente"><span class="obrigatorio" aria-hidden="true">*</span>
-            <input type="checkbox" name="compromissos" id="compromisso-proporcional" value="proporcional" required>
-           <strong>II - </strong>(Para docentes) Não solicitar a prorrogação do afastamento integral quando este tiver sido concedido pelo período proporcional ao meu tempo de exercício no IFC, estando ciente de que deverei permanecer no exercício das atribuições de meu cargo efetivo pelo mesmo período do afastamento.
-          </label>
-        </div>
-         <div class="acoes-compromisso">
-          <label for="compromisso-prorrogacao"><span class="obrigatorio" aria-hidden="true">*</span>
-            <input type="checkbox" name="compromissos" id="compromisso-prorrogacao" value="prorrogacao" required>
-          <strong>III - </strong> Solicitar, com no mínimo 30 dias de antecedência do término previsto para o afastamento, a sua prorrogação, quando for o caso, obedecendo ao disposto na Resolução nº 35/2025 – CONSUPER/IFC.
-          </label>
-        </div>
-         <div class="acoes-compromisso">
-          <label for="compromisso-substituto" class="somente-docente"><span class="obrigatorio" aria-hidden="true">*</span>
-            <input type="checkbox" name="compromissos" id="compromisso-substituto" value="substituto" required>
-         <strong> IV - </strong> (Para docentes) Estou ciente de que a autorização para o meu afastamento integral está condicionada, quando necessária, à contratação de professor substituto, observados os prazos, a legislação e as normativas vigentes.
-          </label>
-        </div>
-        <div class="acoes-compromisso">
-        <label for="compromisso-autorizacao"><span class="obrigatorio" aria-hidden="true">*</span>
-            <input type="checkbox" name="compromissos" id="compromisso-autorizacao" value="autorizacao" required>
-          <strong>V - </strong> Aguardar em exercício a autorização do afastamento integral, que ocorrerá a partir da data prevista no ato administrativo de concessão (portaria) e, quando ocorrer o afastamento do país, observada a publicação da respectiva portaria no Diário Oficial da União.
-          </label>
-        </div>
-        <div class="acoes-compromisso">
-        <label for="compromisso-dispensa"><span class="obrigatorio" aria-hidden="true">*</span>
-            <input type="checkbox" name="compromissos" id="compromisso-dispensa" value="dispensa" required>
-          <strong>VI - </strong> Solicitar, quando aplicável, a exoneração ou dispensa de CD, FG ou FCC, que deverá ocorrer <strong> até a data imediatamente anterior ao início do afastamento </strong>, sendo obrigatória a apresentação da cópia da respectiva portaria.
-          </label>
-        </div>
-         <div class="acoes-compromisso">
-        <label for="compromisso-alteracao-nivel"><span class="obrigatorio" aria-hidden="true">*</span>
-            <input type="checkbox" name="compromissos" id="compromisso-alteracao-nivel" value="alteracao-nivel" required>
-          <strong>VII - </strong> Estou ciente de que não será permitida a alteração do nível de pós-graduação que fundamentou a concessão do meu afastamento integral.
-          </label>
-        </div>
-        <div class="acoes-compromisso">
-        <label for="compromisso-mudanca-programa"><span class="obrigatorio" aria-hidden="true">*</span>
-            <input type="checkbox" name="compromissos" id="compromisso-mudanca-programa" value="mudanca-programa" required>
-          <strong>VIII - </strong> Solicitar prévia e expressamente, por meio do processo vigente de afastamento integral, eventual mudança de programa de pós-graduação dentro do mesmo nível, observados os trâmites previstos no art. 35 da Resolução nº 35/2025 – CONSUPER/IFC, estando ciente de que a mudança <strong> não implicará alteração da data final do afastamento </strong> na portaria de concessão inicial.
-          </label>
-        </div>
-      </fieldset>
-      <fieldset class="sectioncard">
-      <legend>II - SOBRE A DEDICAÇÃO E AS ATIVIDADES DURANTE O AFASTAMENTO</legend>
-        <div class="acoes-compromisso">
-        <label for="compromisso-dedicacao"><span class="obrigatorio" aria-hidden="true">*</span>
-            <input type="checkbox" name="compromissos" id="compromisso-dedicacao" value="dedicacao" required>
-          <strong>IX - </strong> Dedicar-me exclusivamente ao Programa de Pós-Graduação stricto sensu ou Pós-Doutorado em regime de tempo integral, renunciando, durante o período de sua realização, a toda ocupação em atividades que não estejam vinculadas à obtenção do título pretendido, exceto os cargos/empregos públicos possíveis de acumulação na forma da legislação vigente.
-          </label>
-        </div>
-         <div class="acoes-compromisso">
-        <label for="compromisso-atividades"><span class="obrigatorio" aria-hidden="true">*</span>
-            <input type="checkbox" name="compromissos" id="compromisso-atividades" value="atividades" required>
-          <strong>X - </strong> <strong>Não participar de atividades no IFC ou em instituição externa que estejam vinculadas à minha área de atuação </strong> (bancas de curso e concurso, avaliações internas e externas, entre outros), inclusive nos casos previstos de Colaboração Esporádica para servidores com Regime de Dedicação Exclusiva, com exceção das atividades obrigatórias e relacionadas ao programa de pós-graduação ao qual estou vinculado(a).
-          </label>
-        </div>
-        <div class="acoes-compromisso">
-          <label for="compromisso-lattes"><span class="obrigatorio" aria-hidden="true">*</span>
-            <input type="checkbox" name="compromissos" id="compromisso-lattes" value="lattes" required>
-          <strong>XI - </strong> Manter atualizado meu Currículo Lattes no Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq)<strong> durante todo o período de afastamento</strong>.
-          </label>
-        </div>
-        <div class="acoes-compromisso">
-        <label for="compromisso-publicacoes"><span class="obrigatorio" aria-hidden="true">*</span>
-            <input type="checkbox" name="compromissos" id="compromisso-publicacoes" value="publicacoes" required>
-          <strong>XII - </strong>Remeter à Pró-Reitoria de Pesquisa, Pós-Graduação e Inovação todo trabalho que publicar durante o período de meu afastamento, citando obrigatoriamente, nas publicações, minha condição de servidor(a) do IFC: mestrando(a), doutorando(a) ou pós-doutorando(a).
-          </label>
-        </div>
-        <div class="acoes-compromisso">
-          <label for="compromisso-bolsa"><span class="obrigatorio" aria-hidden="true">*</span>
-            <input type="checkbox" name="compromissos" id="compromisso-bolsa" value="bolsa" required>
-            <strong>XIII - </strong>Submeter-me também às normas do órgão concedente, caso obtenha bolsa de estudo durante o período de afastamento integral.
-          </label>
-        </div>
-      </fieldset>  
-      <fieldset class="sectioncard">
-        <legend>III – SOBRE O ACOMPANHAMENTO E A COMPROVAÇÃO DAS ATIVIDADES</legend>
-          <div class="acoes-compromisso">
-            <label for="compromisso-comprovacao"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-comprovacao" value="comprovacao" required>
-              <strong>XIV - </strong>Remeter à Coordenação de Gestão de Pessoas do campus ou à Diretoria de Gestão de Pessoas da Reitoria, conforme minha unidade de lotação,<strong> nos meses de fevereiro e agosto, atestado de matrícula atualizado e, apenas no mês de fevereiro, o histórico escolar/acadêmico atualizado,</strong> devendo ambos ser devidamente carimbados e assinados ou passíveis de verificação digital.
-          </label>
-        </div>
-        <div class="acoes-compromisso">
-            <label for="compromisso-documentacao"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-documentacao" value="documentacao" required>
-              <strong>XV - </strong>Encaminhar, sempre que solicitada, documentação comprobatória complementar para fins de comprovação das atividades desenvolvidas no programa de pós-graduação stricto sensu ou pós-doutorado.
-          </label>
-        </div>
-         <div class="acoes-compromisso">
-            <label for="compromisso-comunicacao"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-comunicacao" value="comunicacao" required>
-              <strong>XVI - </strong>Comunicar imediatamente à Coordenação de Gestão de Pessoas do campus ou à Diretoria de Gestão de Pessoas da Reitoria sobre trancamentos de matrícula, licenças para tratamento da própria saúde ou por motivo de doença em pessoa da família, de período igual ou superior a 30 dias, e pedidos de prorrogação de prazo no programa de pós-graduação stricto sensu ou pós-doutorado.
-          </label>
-        </div>
-        <div class="acoes-compromisso">
-            <label for="compromisso-interrupcao"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-interrupcao" value="interrupcao" required>
-              <strong>XVII - </strong>Observar as hipóteses e os procedimentos previstos na Resolução nº 35/2025 – CONSUPER/IFC para a interrupção do afastamento integral, estando ciente de que a <strong>interrupção somente terá validade mediante a emissão da respectiva portaria </strong>.
-          </label>
-        </div>
-         <div class="acoes-compromisso">
-            <label for="compromisso-contatos"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-contatos" value="contatos" required>
-              <strong>XVIII - </strong>Acompanhar periodicamente o e-mail institucional do IFC e manter atualizados meus dados pessoais, incluindo endereço, contatos telefônicos e e-mail pessoal.
-          </label>
-        </div>
-
-      </fieldset> 
-      <fieldset class="sectioncard">
-        <legend>IV – SOBRE A CONCLUSÃO DO CURSO E O RETORNO ÀS ATIVIDADES</legend>
-          <div class="acoes-compromisso">
-            <label for="compromisso-retorno"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-retorno" value="retorno" required>
-              <strong>XIX - Reassumir imediatamente minhas funções acadêmicas ou administrativas </strong>no Instituto Federal Catarinense (IFC), ao retornar do afastamento, espontaneamente, por avaliação desfavorável, por desistência, por conclusão antes do previsto ou quando expirado o prazo concedido.
-            </label>
-          </div>
-          <div class="acoes-compromisso">
-            <label for="compromisso-encerramento"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-encerramento" value="encerramento" required>
-              <strong>XX - </strong>Solicitar à Diretoria de Gestão de Pessoas (DGP) o <strong> encerramento antecipado da portaria de afastamento integral </strong> quando ocorrer a conclusão do programa de pós-graduação stricto sensu ou pós-doutorado antes do término do período concedido, mediante preenchimento de formulário específico disponível no Manual do Servidor do IFC, reassumindo imediatamente minhas atividades na instituição.
-          </label>
-        </div>
-         <div class="acoes-compromisso">
-            <label for="compromisso-ata-defesa"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-ata-defesa" value="ata-defesa" required>
-              <strong>XXI - </strong>Apresentar cópia da ata de defesa para inclusão no processo de afastamento integral, quando a banca avaliadora solicitar adequações ou ressalvas na dissertação ou tese e houver necessidade de utilização do período de afastamento para conclusão do trabalho, respeitando o prazo estabelecido na ata de defesa e os limites de duração do afastamento previstos na legislação vigente.
-            </label>
-          </div>
-          <div class="acoes-compromisso">
-            <label for="compromisso-sibi"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-sibi" value="sibi" required>
-              <strong>XXII - </strong>Ao final do curso, apresentar, de forma digital, a dissertação de mestrado, tese de doutorado ou relatório de pós-doutorado ao <strong> Sistema Integrado de Bibliotecas (SIBI) </strong> do IFC, a fim de que o trabalho seja disponibilizado à comunidade acadêmica e à sociedade, salvo impedimento legal.
-            </label>
-          </div>
-          <div class="acoes-compromisso">
-            <label for="compromisso-titulacao"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-titulacao" value="titulacao" required>
-              <strong>XXIII - </strong>Comprovar a obtenção do título <strong> em até 90 (noventa) dias após o término do afastamento </strong>, mediante apresentação à Coordenação de Gestão de Pessoas do campus ou à Diretoria de Gestão de Pessoas da Reitoria, conforme minha unidade de lotação, do diploma ou declaração emitida pela instituição de ensino, informando que foram atendidos todos os requisitos para obtenção do título, restando somente a confecção do diploma.
-            </label>
-          </div>
-          <div class="acoes-compromisso">
-            <label for="compromisso-historico-parcial" class="somente-docente"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-historico-parcial" value="historico-parcial" required>
-              <strong>XXIV - </strong>(Para docentes) No caso de término do período de afastamento concedido proporcionalmente ao meu tempo de exercício, quando ainda não tiver concluído o curso, mas continuar frequentando-o, apresentar o histórico parcial com as disciplinas cursadas durante o afastamento, o atestado de matrícula semestralmente e, quando da conclusão do período previsto do programa, o certificado de conclusão,<strong> no prazo de até 90 (noventa) dias </strong>.
-            </label>
-          </div>
-      </fieldset>
-      <fieldset class="sectioncard">
-        <legend> V – SOBRE O PERÍODO DE COMPROMISSO APÓS O AFASTAMENTO</legend>
-          <div class="acoes-compromisso">
-            <label for="compromisso-permanencia"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-permanencia" value="permanencia" required>
-              <strong>XXV - </strong>Permanecer no exercício de minhas funções no IFC, após meu retorno,<strong> por período igual ao do afastamento concedido </strong>, considerado como período de compromisso, não podendo solicitar vacância de cargo, exoneração de cargo, licença para tratar de interesses particulares ou aposentadoria antes de cumprido esse período, ressalvadas as hipóteses previstas na legislação vigente.
-            </label>
-          </div>
-          <div class="acoes-compromisso">
-            <label for="compromisso-conhecimentos"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-conhecimentos" value="conhecimentos" required>
-              <strong>XXVI - </strong>Prestar serviços ao IFC durante o período de compromisso, utilizando os conhecimentos adquiridos no programa de pós-graduação stricto sensu ou pós-doutorado.
-            </label>
-          </div>
-           <div class="acoes-compromisso">
-            <label for="compromisso-intersticio"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-intersticio" value="intersticio" required>
-              <strong>XXVII - </strong>Respeitar o interstício entre dois afastamentos integrais consecutivos, equivalente à <strong>duração total do último afastamento, quando o novo pedido for para mestrado ou doutorado, e de, no mínimo, 4 (quatro) anos, quando o novo pedido for para pós-doutorado </strong>, conforme disposto no art. 25, § 3º, da Resolução nº 35/2025 – CONSUPER/IFC.
-            </label>
-          </div>
-      </fieldset>
-      <fieldset class="sectioncard">
-        <legend>VI – SOBRE A REALIZAÇÃO DE PÓS-GRADUAÇÃO NO EXTERIOR</legend>
-           <div class="acoes-compromisso">
-            <label for="compromisso-traducao"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-traducao" value="traducao" required>
-              <strong>XXVIII - </strong>Providenciar a tradução para a língua portuguesa,<strong> por tradutor juramentado</strong>, dos documentos redigidos em língua estrangeira, para que produzam efeitos no Brasil.
-            </label>
-          </div>
-          <div class="acoes-compromisso">
-            <label for="compromisso-afastamento-pais"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-afastamento-pais" value="afastamento-pais" required>
-              <strong>XXIX - </strong>Instruir, além do processo de afastamento integral para pós-graduação, processo de afastamento do país, quando o programa de pós-graduação for realizado no exterior,<strong> integralmente ou em parte </strong>, observadas as disposições da Resolução nº 35/2025 – CONSUPER/IFC.
-            </label>
-          </div>
-           <div class="acoes-compromisso">
-            <label for="compromisso-reconhecimento"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-reconhecimento" value="reconhecimento" required>
-              <strong>XXX - </strong>Providenciar, sob minha exclusiva responsabilidade, quando aplicável<strong>, no prazo máximo de 36 (trinta e seis) meses do fim do afastamento</strong>, a comprovação de reconhecimento do curso realizado no exterior por universidade brasileira que possua curso de pós-graduação avaliado e reconhecido pela Capes, de mesma área do conhecimento e em nível de titulação equivalente ou superior àquela obtida, podendo esse prazo ser prorrogado a pedido da universidade reconhecedora.
-            </label>
-          </div>
-      </fieldset>
-      <fieldset class="sectioncard">
-        <legend>VII – SOBRE AS RESPONSABILIDADES FINANCEIRAS E AS CONSEQUÊNCIAS DO DESCUMPRIMENTO</legend>
-          <div class="acoes-compromisso">
-            <label for="compromisso-despesas"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-despesas" value="despesas" required>
-              <strong>XXXI - </strong>Estou ciente de que, entre as despesas relacionadas ao afastamento integral para o programa de pós-graduação stricto sensu ou pós-doutorado, estão incluídos o vencimento e quaisquer outras parcelas remuneratórias percebidas do IFC durante o afastamento ou em razão dele, incluindo Incentivo à Qualificação, Retribuição por Titulação e Reconhecimento de Saberes e Competências (RSC), entre outros.
-            </label>
-          </div>
-          <div class="acoes-compromisso">
-            <label for="compromisso-descumprimento"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-descumprimento" value="descumprimento" required>
-              <strong>XXXII - </strong>Estou ciente de que o descumprimento dos compromissos assumidos neste Termo poderá implicar a adoção das medidas administrativas cabíveis, inclusive a <strong> reposição ao erário dos valores recebidos durante o afastamento </strong>, observadas as disposições da legislação vigente.
-            </label>
-          </div>
-           <div class="acoes-compromisso">
-            <label for="compromisso-ressarcimento-permanencia"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-ressarcimento-permanencia" value="ressarcimento-permanencia" required>
-              <strong>XXXIII - </strong>Estou ciente de que, caso solicite vacância de cargo, exoneração de cargo, licença para tratar de interesses particulares ou aposentadoria antes de cumprido o período de compromisso, deverei ressarcir ao erário os gastos com meu aperfeiçoamento, integralmente ou em valor correspondente à parcela não cumprida do período de permanência, ressalvadas as hipóteses de dispensa de ressarcimento previstas na legislação vigente.
-            </label>
-          </div>
-          <div class="acoes-compromisso">
-            <label for="compromisso-ressarcimento-conclusao"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-ressarcimento-conclusao" value="ressarcimento-conclusao" required>
-              <strong>XXXIV - </strong>Estou ciente de que, caso abandone ou não conclua o programa de pós-graduação stricto sensu ou pós-doutorado, ou não obtenha o título ou grau que justificou meu afastamento no período previsto, estarei sujeito(a) ao <strong> ressarcimento ao erário</strong>, observadas as condições de proporcionalidade e as hipóteses de força maior, caso fortuito e demais situações previstas na legislação vigente.
-            </label>
-          </div>
-          <div class="acoes-compromisso">
-            <label for="compromisso-ressarcimento-exterior"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-ressarcimento-exterior" value="ressarcimento-exterior" required>
-              <strong>XXXV - </strong>Estou ciente de que a não obtenção do reconhecimento do curso realizado no exterior, quando exigível, dentro do prazo estabelecido na Resolução nº 35/2025 – CONSUPER/IFC, implicará o ressarcimento ao IFC dos gastos com meu aperfeiçoamento, na forma da legislação vigente.
-            </label>
-          </div>
-           <div class="acoes-compromisso">
-            <label for="compromisso-medidas-administrativas"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-medidas-administrativas" value="medidas-administrativas" required>
-              <strong>XXXVI - </strong>Estou ciente de que o descumprimento das obrigações relativas à dedicação ao programa de pós-graduação, à vedação de participação em outras atividades e à apresentação da documentação comprobatória poderá implicar a anulação da portaria de afastamento integral, sem prejuízo das demais medidas administrativas e disciplinares cabíveis, observada a legislação vigente.
-            </label>
-          </div>
-          <div class="acoes-compromisso">
-            <label for="compromisso-analise-cogepe"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-analise-cogepe" value="analise-cogepe" required>
-              <strong>XXXVII - </strong>Estou ciente de que, em caso de abandono, insucesso, desligamento ou não conclusão do programa de pós-graduação, minha situação será analisada pela Diretoria de Gestão de Pessoas, com encaminhamento ao Colegiado de Gestão de Pessoas (Cogepe), quando cabível, podendo ser solicitada documentação comprobatória complementar para subsidiar a análise e a emissão de parecer conclusivo.
-            </label>
-          </div>
-      </fieldset>
-      <fieldset class="sectioncard">
-        <legend>VIII – SOBRE OS EFEITOS DO AFASTAMENTO NA VIDA FUNCIONAL</legend>
-           <div class="acoes-compromisso">
-            <label for="compromisso-aposentadoria" class="somente-docente"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-aposentadoria" value="aposentadoria" required>
-              <strong>XXXVIII - </strong>(Para docentes) Estou ciente de que o período de afastamento integral usufruído será descontado para fins de aposentadoria diferenciada de professor.
-            </label>
-          </div>
-          <div class="acoes-compromisso">
-            <label for="compromisso-ferias"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="compromissos" id="compromisso-ferias" value="ferias" aria-describedby="condicoes-ferias" required>
-              <strong>XXXIX - </strong>Estou ciente de que farei jus ao gozo dos dias de férias relativos ao exercício em que retornar do afastamento, recebendo o adicional de férias correspondente, observadas as seguintes condições:
-            </label>
-                <ol class="lista-alfa" id="condicoes-ferias">
-                  <li>Os dias de férias programados que coincidirem com o período de afastamento não serão acumulados para gozo ao término do afastamento;</li>
-                  <li>Na hipótese em que o período das férias programadas coincidir, parcial ou totalmente, com o exercício do afastamento ou retorno, as férias do exercício correspondente poderão ser programadas para período diverso ao período de afastamento;</li>
-                  <li>As férias dos servidores afastados seguirão as mesmas regras e os mesmos períodos de marcação aplicáveis aos demais servidores.</li>
-                </ol>
-          </div>
-      </fieldset>
-      <fieldset class="sectioncard">
-        <legend>IX – DECLARAÇÃO FINAL DE CIÊNCIA E ACEITE</legend>
-           <div class="acoes-compromisso">
-            <label for="aceite-final"><span class="obrigatorio" aria-hidden="true">*</span>
-              <input type="checkbox" name="aceite-final" id="aceite-final" value="sim" required>
-              <strong>XL - DECLARO que li e estou ciente de todos os compromissos e responsabilidades aplicáveis à minha situação funcional, aceitando as disposições contidas no presente Termo de Compromisso e Responsabilidade, bem como o disposto na Resolução nº 35/2025 – CONSUPER/IFC e demais normas aplicáveis ao afastamento integral.</strong>
-            </label>
-          </div>
-         
-
-      </fieldset>
+      <!-- SEÇÕES DO TERMO GERADAS DINAMICAMENTE -->
+          <div id="secoes-termo"></div>
+      
         <div class="instrucoes">
           <h4> PRÓXIMAS ETAPAS </h4>
           
@@ -359,11 +85,11 @@
          
       
       <div id="mensagem-sucesso"></div>
-      <div id="mensagem-erros" class="mensagem-erros" hidden></div>
+      <div id="mensagem-erros" class="mensagem-erros" role="alert" hidden></div>
 
         <div class="submit">
 
-          <button type="button" id="enviar-termo" class="btn-submit">
+          <button type="submit" id="enviar-termo" class="btn-submit" disabled>
               Enviar Termo de Compromisso
           </button>
         </div>
@@ -394,8 +120,12 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="" defer></script>
-    <script src="" defer></script>
+    <script src="../../../js/ai-manifestacoes-comum.js" defer></script>
+    <script src="../../../js/ai-dados-teste.js" defer></script>
+    <script src="../../../js/ai-textos-termo.js" defer></script>
+    <script src="../../../js/gerar-pdf-termo.js" defer></script>
+    <script src="../../../js/ai-termo-comum.js" defer></script>
+    <script src="../../../js/ai-termo-compromisso.js" defer></script>
 
 </body>
 </html>
