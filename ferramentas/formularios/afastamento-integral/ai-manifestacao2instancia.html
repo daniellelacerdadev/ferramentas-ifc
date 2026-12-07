@@ -57,8 +57,8 @@
               <input type="radio" name="tipo-cargo" id="cargo-tae" value="tae">
               Técnico Administrativo da Educação - TAE
             </label>
+            <div id="campo-cargotae"></div>
           </div>
-          <div id="campo-cargotae"></div>
         </div>
 
         <div class="linha-tripla">
@@ -262,7 +262,7 @@
           </div>
 
           <div class="campo-nivel">
-            <p>Data que iniciou o Mestrado/Doutorado/Pós-Doutorado:<span class="obrigatorio" aria-hidden="true">*</span></p>
+            <p>Data de início previsto ou efetivo da pós-graduação:<span class="obrigatorio" aria-hidden="true">*</span></p>
             <label for="inicio-pos">
               <input type="date" name="inicio-pos" class="campo-data" id="inicio-pos" required>
             </label>
@@ -362,9 +362,6 @@
         </div>
       </fieldset>
 
-      <p class="aviso-obrigatorios">
-        Os campos marcados com <span class="obrigatorio">*</span> são obrigatórios.
-      </p>
       <fieldset class="sectioncard dados-chefia">
         <legend>V - INTERESSE DO AFASTAMENTO PARA A INSTITUIÇÃO<span class="obrigatorio" aria-hidden="true">*</span></legend>
 
@@ -423,7 +420,9 @@
           </div>
         </div>
       </fieldset>
-
+         <p class="aviso-obrigatorios">
+        Os campos marcados com <span class="obrigatorio">*</span> são obrigatórios.
+      </p>
       <fieldset class="sectioncard">
         <legend>VIII - MANIFESTAÇÃO DA DIREÇÃO GERAL DO CAMPUS OU PRÓ-REITORIA</legend>
         <div class="manifestacao">
@@ -453,13 +452,13 @@
             <textarea class="espaco-maior" name="observacao-2instancia" id="observacao-2instancia"></textarea>
           </div>
           <div class="linha">
-            <p class="obs">A manifestação da Direção Geral ou Pró-Reitoria é opcional quanto à apresentação de observações, salvo em caso de não concordância.</p>
+            <p class="obs">A apresentação de observações é opcional, salvo em caso de não concordância.</p>
           </div>
         </div>
         <div class="linha-dupla">
           <div class="campo-inline">
             <label for="2instancia-manifestacao">
-              Nome do (a) Diretor(a) Geral ou Pró-Reitor(a):<span class="obrigatorio" aria-hidden="true">*</span>
+              Nome do(a) responsável pela manifestação<span class="obrigatorio" aria-hidden="true">*</span>
             </label>
             <input type="text" name="2instancia-manifestacao" id="2instancia-manifestacao" required>
           </div>

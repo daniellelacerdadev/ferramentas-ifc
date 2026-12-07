@@ -238,33 +238,38 @@ legend {
 
 /* DIMENSIONAMENTO DOS CAMPOS DO AFASTAMENTO INTEGRAL */
 
-#form-afastamento-integral #nome,
-#form-afastamento-integral #chefia {
+:is(#form-afastamento-integral, .dados-requerente) #nome,
+:is(#form-afastamento-integral, .dados-requerente) #chefia {
     width: 400px;
     max-width: 100%;
 }
 
-#form-afastamento-integral #email,
-#form-afastamento-integral #email-chefia {
+:is(#form-afastamento-integral, .dados-requerente) #email,
+:is(#form-afastamento-integral, .dados-requerente) #email-chefia {
     width: 300px;
     max-width: 100%;
 }
 
-#form-afastamento-integral #matricula {
+:is(#form-afastamento-integral, .dados-requerente) #matricula {
     width: 110px;
 }
 
-#form-afastamento-integral #campo-cargotae {
+:is(#form-afastamento-integral, .dados-requerente) #campo-cargotae {
     flex-basis: 100%;
 }
 
-#form-afastamento-integral #cargo {
+:is(#form-afastamento-integral, .dados-requerente) #cargo {
     width: 350px;
     max-width: 100%;
 }
 
-#form-afastamento-integral #campo-cargotae:empty {
+#campo-cargotae:empty {
     display: none;
+}
+
+.dados-requerente #campo-cargotae label {
+    display: block;
+    margin-bottom: 5px;
 }
 
 #campo-unidadm {
@@ -280,7 +285,8 @@ legend {
     display: none;
 }
 
-#form-afastamento-integral .campo input[type="radio"] + label {
+:is(#form-afastamento-integral, .dados-requerente)
+.campo input[type="radio"] + label {
     margin-right: 15px;
 }
 
@@ -289,7 +295,7 @@ legend {
 #dadoslicencapedagio:not(:empty),
 #dadosafastpedagio:not(:empty),
 #dadoslippedagio:not(:empty) {
-    margin-top: 15px;
+    margin: 15px 0 0;
 }
 
 #dadosafastpedagio .campo + .campo {
@@ -304,21 +310,210 @@ legend {
 
 /* DIMENSIONAMENTO DOS DADOS DO AFASTAMENTO */
 
-#form-afastamento-integral #nome-pos,
-#form-afastamento-integral #instituicao {
+:is(#form-afastamento-integral, .dados-requerente) #nome-pos,
+:is(#form-afastamento-integral, .dados-requerente) #instituicao {
     width: 450px;
     max-width: 100%;
 }
 
-#form-afastamento-integral #periodo {
+:is(#form-afastamento-integral, .dados-requerente) #periodo {
     width: 90px;
 }
 
-#form-afastamento-integral #justif-servidor {
+:is(#form-afastamento-integral, .dados-requerente) #justif-servidor {
     width: 100%;
     max-width: 100%;
     min-height: 120px;
     box-sizing: border-box;
+}
+
+.dados-requerente .obrigatorio,
+.dados-chefia .obrigatorio,
+.dados-direcao .obrigatorio {
+    display: none;
+}
+
+.dados-requerente select:disabled,
+.dados-chefia select:disabled,
+.dados-direcao select:disabled {
+    color: #333;
+    opacity: 1;
+    -webkit-text-fill-color: #333;
+    cursor: default;
+}
+
+.dados-requerente input[readonly],
+.dados-chefia input[readonly],
+.dados-direcao input[readonly],
+.dados-requerente textarea[readonly],
+.dados-chefia textarea[readonly],
+.dados-direcao textarea[readonly],
+#form-termo-compromisso input[readonly] {
+    background-color: #f0f0f0;
+    color: #333;
+    cursor: default;
+}
+
+/* CAMPOS DE SELEÇÃO DAS ETAPAS ANTERIORES */
+
+.dados-requerente select:disabled,
+.dados-chefia select:disabled,
+.dados-direcao select:disabled {
+    background-color: #f0f0f0;
+}
+
+:is(.dados-requerente, .dados-chefia, .dados-direcao)
+input:is([type="radio"], [type="checkbox"]):disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+/* RADIO BUTTONS BLOQUEADOS */
+
+:is(.dados-requerente, .dados-chefia, .dados-direcao)
+input[type="radio"]:disabled {
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border: 1px solid #888;
+    border-radius: 50%;
+    background-color: #fff;
+}
+
+:is(.dados-requerente, .dados-chefia, .dados-direcao)
+input[type="radio"]:disabled:checked {
+    border-color: #315c32;
+    background: radial-gradient(
+        circle,
+        #315c32 45%,
+        #fff 50%
+    );
+}
+
+/* CHECKBOXES BLOQUEADOS */
+
+:is(.dados-requerente, .dados-chefia, .dados-direcao)
+input[type="checkbox"]:disabled {
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border: 1px solid #888;
+    border-radius: 2px;
+    background-color: #fff;
+}
+
+:is(.dados-requerente, .dados-chefia, .dados-direcao)
+input[type="checkbox"]:disabled:checked {
+    border-color: #315c32;
+    background-color: #315c32;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3 3 7-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* UNIDADE ADMINISTRATIVA EM MODO DE CONSULTA */
+
+.dados-requerente #campo-unidadm label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.dados-requerente #campo-unidadm input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* DIMENSIONAMENTO DOS CAMPOS DAS MANIFESTAÇÕES */
+
+:is(
+    #form-manifestacao-chefia,
+    #form-manifestacao-2instancia,
+    #form-parecer-comissao
+) textarea {
+    width: 100%;
+    max-width: 100%;
+    min-height: 120px;
+    box-sizing: border-box;
+}
+
+/* IDENTIFICAÇÃO DOS RESPONSÁVEIS PELAS MANIFESTAÇÕES */
+
+:is(
+    #form-manifestacao-chefia,
+    #form-manifestacao-2instancia,
+    #form-parecer-comissao
+) input[name^="responsavel-"] {
+    width: 400px;
+    max-width: 100%;
+}
+
+/* Identificação dos responsáveis pelas manifestações */
+
+input[name="chefia-manifestacao"],
+input[name="2instancia-manifestacao"] {
+    width: 400px;
+    max-width: 100%;
+}
+
+/* DIMENSIONAMENTO DOS CAMPOS DO TERMO DE COMPROMISSO */
+
+#form-termo-compromisso input:not([type="radio"]):not([type="checkbox"]),
+#form-termo-compromisso select {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#form-termo-compromisso #nome {
+    width: 400px;
+}
+
+#form-termo-compromisso input[name="cargo"],
+#form-termo-compromisso input[type="text"][name="tipo-cargo"] {
+    width: 400px;
+}
+
+#form-termo-compromisso #matricula {
+    width: 110px;
+}
+
+#form-termo-compromisso #cpf {
+    width: 140px;
+}
+
+#form-termo-compromisso #data-ifc,
+#form-termo-compromisso #data-inicio,
+#form-termo-compromisso #data-fim {
+    width: 120px;
+}
+
+#form-termo-compromisso #lotacao,
+#form-termo-compromisso #exercicio {
+    width: 220px;
+}
+
+#form-termo-compromisso #periodo {
+    width: 90px;
+}
+
+#form-termo-compromisso #nome-pos,
+#form-termo-compromisso #instituicao {
+    width: 450px;
+}
+
+#form-termo-compromisso input[name="nivel"]:not([type="radio"]) {
+    width: 150px;
+}
+
+#form-termo-compromisso #local {
+    width: 250px;
+}
+/* CORES DOS CAMPOS DO TERMO DE COMPROMISSO */
+
+#form-termo-compromisso input[type="radio"],
+#form-termo-compromisso input[type="checkbox"] {
+    accent-color: var(--cor-verde-principal);
 }
 
 /* BARRA DE PROGRESSO DO TERMO DE COMPROMISSO */
@@ -329,10 +524,11 @@ legend {
     z-index: 100;
     background-color: #fff;
     padding: 12px 16px;
-    margin-bottom: 20px;
+    margin: 0 30px 30px;
     border: 1px solid #ddd;
     border-radius: 6px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
 }
 
 .progresso-compromissos p {
@@ -343,6 +539,7 @@ legend {
 .progresso-compromissos progress {
     width: 100%;
     display: block;
+    accent-color: var(--cor-verde-principal);
 }
 
 .razao {
@@ -436,7 +633,6 @@ legend {
  .btn-submit {
   top: 70px;
   right: 20px;
-  margin-left: 30px;
   padding: 10px 16px;
   border-radius: 12px;
   cursor: pointer;
@@ -449,7 +645,6 @@ legend {
 .btn-submit:hover {
   top: 70px;
   right: 20px;
-  margin-left: 30px;
   padding: 10px 16px;
   border-radius: 12px;
   cursor: pointer;
@@ -550,32 +745,89 @@ legend {
 
 @media (max-width: 768px) {
 
-  .btn {
-    top: 30px;
-    right: 10px;
-  }
-
-    .sectioncard {
+  .sectioncard {
         margin: 15px 10px;
     }
 
-    .linha-dupla,
-    .linha-tripla {
+    /* FIELDSETS DO TERMO DE COMPROMISSO */
+
+  #form-termo-compromisso .sectioncard {
+    min-width: 0;
+    width: auto;
+    box-sizing: border-box;
+}
+
+/* CAMPOS DO TERMO DE COMPROMISSO */
+
+  #form-termo-compromisso input:not([type="radio"]):not([type="checkbox"]),
+  #form-termo-compromisso select {
+    min-width: 0;
+    max-width: calc(100vw - 100px);
+    box-sizing: border-box;
+}
+
+ /* RESPONSIVIDADE - REQUERIMENTO E MANIFESTAÇÕES */
+
+:is(
+    #form-afastamento-integral,
+    #form-manifestacao-chefia,
+    #form-manifestacao-2instancia,
+    #form-parecer-comissao
+) :is(
+    .campo,
+    .campo-grande,
+    .campo-medio,
+    .campo-inline,
+    .campo-cargo,
+    .campo-nivel,
+    .sectioncard
+) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+:is(
+    #form-afastamento-integral,
+    #form-manifestacao-chefia,
+    #form-manifestacao-2instancia,
+    #form-parecer-comissao
+) :is(
+    input:not([type="radio"]):not([type="checkbox"]),
+    select,
+    textarea
+) {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* ESPAÇAMENTO DO CAMPO DE DURAÇÃO DO AFASTAMENTO */
+
+:is(
+    #form-afastamento-integral,
+    #form-manifestacao-chefia,
+    #form-manifestacao-2instancia,
+    #form-parecer-comissao
+) #periodo {
+    margin-top: 10px;
+}
+  .linha-dupla,
+  .linha-tripla {
         grid-template-columns: 1fr;
         gap: 12px;
         margin: 15px 10px;
     }
 
-    .campo-grande input,
-    .campo-medio input,
-    .campo-inline input,
-    .campo input,
+    .campo-grande input:not([type="radio"]):not([type="checkbox"]),
+    .campo-medio input:not([type="radio"]):not([type="checkbox"]),
+    .campo-inline input:not([type="radio"]):not([type="checkbox"]),
+    .campo input:not([type="radio"]):not([type="checkbox"]),
     .campo select {
-        min-width: 0;
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
-    }
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
 
     .campo-data {
         width: 100%;
@@ -622,9 +874,22 @@ legend {
         font-size: 0.85rem;
     }
 
-    .submit {
-      flex-direction: column;
-      
-    }
+    /* BARRA DE PROGRESSO DO TERMO - MOBILE */
+
+    .progresso-compromissos {
+    margin: 0 10px 15px;
+    padding: 10px 12px;
+  }
+
+   .submit {
+    flex-direction: column;
+    align-items: center;
+    margin: 15px 10px;
+}
+
+    .btn-submit {
+    max-width: 100%;
+    box-sizing: border-box;
+}
 
 }
