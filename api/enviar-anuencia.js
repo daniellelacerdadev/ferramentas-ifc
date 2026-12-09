@@ -131,6 +131,42 @@ export default async function handler(req, res) {
                     pela chefia.
                 </p>
 
+                ${anuencia === "sim" ? `
+                <h3>Orientações ao servidor — Próxima etapa</h3>
+
+                <p>
+                  Para auxiliar na instrução do processo de Licença
+                 para Capacitação, disponibilizamos a Tabela de
+                 Instituições Promotoras de Ações de Desenvolvimento.
+                </p>
+
+                <p>
+                    A tabela contém informações sobre as instituições
+                    promotoras e orientações quanto à necessidade ou não
+                    de realizar previamente a inscrição no curso
+                    pretendido.
+                </p>
+
+                <p>
+                    Recomendamos a consulta à tabela antes de
+                    providenciar a documentação referente às
+                    ações de desenvolvimento pretendidas.
+                </p>
+
+                <p>
+                    <a href="/ferramentas/tabela-instituicoespromotoras.html"
+                     style="display: inline-block;
+                     padding: 12px 20px;
+                     background-color: #176b3a;
+                     color: #ffffff;
+                     text-decoration: none;
+                     border-radius: 5px;
+                     font-weight: bold;">
+                 Acessar a Tabela de Instituições Promotoras
+                   </a>
+                </p>
+            ` : ""}
+
                 <p>
                     <strong>Atenção:</strong>
                     este registro não representa a concessão da
