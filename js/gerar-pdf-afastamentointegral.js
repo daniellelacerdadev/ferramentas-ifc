@@ -939,6 +939,12 @@ const nomesUnidadesAdministrativas = {
 
     gabinete: "Gabinete do Reitor e demais setores vinculados",
 
+    auditoria: "Auditoria Interna",
+
+    corregedoria: "Corregedoria",
+
+    procuradoria: "Procuradoria Federal",
+
     proad: "Pró-Reitoria de Administração – PROAD",
 
     proen: "Pró-Reitoria de Ensino – PROEN",

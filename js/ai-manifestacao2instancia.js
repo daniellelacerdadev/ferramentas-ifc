@@ -14,43 +14,75 @@ const botaoEnviarDirecao = document.getElementById(
 const tokenRequerimento = obterTokenRequerimento();
 
 
-// IMPEDE O ENVIO DURANTE OS TESTES INICIAIS
+// ==========================================================
+// ENVIO DA MANIFESTAÇÃO DA SEGUNDA INSTÂNCIA
+// ==========================================================
 
-formularioDirecao.addEventListener("submit", function (evento) {
+formularioDirecao.addEventListener(
+    "submit",
+    async function (evento) {
 
-    evento.preventDefault();
+        evento.preventDefault();
 
-    if (botaoEnviarDirecao.disabled) {
+        if (botaoEnviarDirecao.disabled) {
 
-        return;
+            return;
+
+        }
+
+        const erros = validarManifestacaoDirecao();
+
+        const formularioValido = exibirErrosManifestacao(
+            formularioDirecao,
+            "mensagem-erros-2instancia",
+            erros
+        );
+
+        if (!formularioValido) {
+
+            return;
+
+        }
+
+        const dados =
+            coletarDadosManifestacaoDirecao();
+
+        const textoOriginal =
+            botaoEnviarDirecao.textContent;
+
+        botaoEnviarDirecao.disabled = true;
+
+        botaoEnviarDirecao.textContent =
+            "Registrando manifestação...";
+
+        try {
+
+            await enviarManifestacaoAfastamento(dados);
+
+            protegerCamposAnteriores(
+                "#form-manifestacao-2instancia"
+            );
+
+            botaoEnviarDirecao.textContent =
+                "Manifestação registrada";
+
+            alert(
+                "Manifestação registrada com sucesso!"
+            );
+
+        } catch (erro) {
+
+            alert(erro.message);
+
+            botaoEnviarDirecao.disabled = false;
+
+            botaoEnviarDirecao.textContent =
+                textoOriginal;
+
+        }
 
     }
-
-    const erros = validarManifestacaoDirecao();
-
-    const formularioValido = exibirErrosManifestacao(
-        formularioDirecao,
-        "mensagem-erros-2instancia",
-        erros
-    );
-
-    if (!formularioValido) {
-
-        return;
-
-    }
-
-    const dadosManifestacaoDirecao =
-        coletarDadosManifestacaoDirecao();
-
-    console.log(
-        "Manifestação da Direção - TESTE LOCAL:",
-        dadosManifestacaoDirecao
-    );
-
-    alert("Validação e coleta concluídas com sucesso! Teste local.");
-
-});
+);
 
 // ==========================================================
 // OBRIGATORIEDADE DA JUSTIFICATIVA DA DIREÇÃO
@@ -180,10 +212,10 @@ function coletarDadosManifestacaoDirecao() {
 
 }
 // ==========================================================
-// INICIALIZAÇÃO TEMPORÁRIA DO FORMULÁRIO
+// INICIALIZAÇÃO DO FORMULÁRIO DA SEGUNDA INSTÂNCIA
 // ==========================================================
 
-function iniciarFormularioDirecao() {
+async function iniciarFormularioDirecao() {
 
     protegerCamposAnteriores(".dados-requerente");
 
@@ -191,41 +223,37 @@ function iniciarFormularioDirecao() {
 
     botaoEnviarDirecao.disabled = true;
 
-    const ambienteLocal = [
+    try {
 
-        "localhost",
-        "127.0.0.1",
-        "[::1]"
+        const resultado =
+            await carregarRequerimentoManifestacao("direcao");
 
-    ].includes(window.location.hostname);
+        // Carregar os dados do requerente
 
-    if (!ambienteLocal) {
+        preencherDadosRequerente(resultado.dados);
 
-        return;
+        // Carregar a manifestação da chefia imediata
+
+        preencherManifestacaoAnterior(
+            ".dados-chefia",
+            resultado.manifestacoes.chefia
+        );
+
+        // Preencher a data da manifestação
+
+        document.getElementById(
+            "data-2instancia"
+        ).value = obterDataAtual();
+
+        // Liberar o envio
+
+        botaoEnviarDirecao.disabled = false;
+
+    } catch (erro) {
+
+        alert(erro.message);
 
     }
-
-
-    // CARREGAMENTO DO REQUERIMENTO
-
-    preencherDadosRequerente(dadosTeste);
-
-
-    // CARREGAMENTO DA MANIFESTAÇÃO DA CHEFIA
-
-    preencherManifestacaoAnterior(
-        ".dados-chefia",
-        manifestacaoChefiaTeste
-    );
-
-
-    // DATA DA MANIFESTAÇÃO DA DIREÇÃO
-
-    document.getElementById(
-        "data-2instancia"
-    ).value = obterDataAtual();
-
-    botaoEnviarDirecao.disabled = false;
 
 }
 

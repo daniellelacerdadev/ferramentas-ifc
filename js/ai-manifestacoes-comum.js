@@ -275,6 +275,12 @@ const nomesUnidadesAdministrativas = {
 
     gabinete: "Gabinete do Reitor e demais setores vinculados",
 
+    auditoria: "Auditoria Interna",
+
+    corregedoria: "Corregedoria",
+
+    procuradoria: "Procuradoria Federal",
+
     proad: "Pró-Reitoria de Administração – PROAD",
 
     proen: "Pró-Reitoria de Ensino – PROEN",
@@ -464,5 +470,128 @@ function atualizarObrigatoriedadeJustificativa(
         rotulo.textContent = textoOpcional;
 
     }
+
+}
+
+// ==========================================================
+// CONSULTA DOS DADOS DO REQUERIMENTO NO BACK-END
+// ==========================================================
+
+async function carregarRequerimentoManifestacao(etapaEsperada) {
+
+        const formulario = document.querySelector("form");
+
+    if (!formulario) {
+
+        throw new Error("Formulário não encontrado.");
+
+    }
+
+    await verificarAcessoAfastamento(formulario);
+
+    const token = obterTokenRequerimento();
+
+    if (!token) {
+
+        throw new Error(
+            "Link de manifestação inválido."
+        );
+
+    }
+
+    const parametros = new URLSearchParams({
+        token: token
+    });
+
+    const resposta = await fetch(
+
+    `/api/afastamento-manifestacao?${parametros}`,
+
+    {
+        method: "GET",
+
+        headers: obterCabecalhoSessaoAfastamento(),
+
+        cache: "no-store"
+    }
+
+);
+
+    const resultado = await resposta.json();
+
+    if (!resposta.ok || !resultado.sucesso) {
+
+        throw new Error(
+            resultado.erro ||
+            "Não foi possível carregar o requerimento."
+        );
+
+    }
+
+    // Verificar se o link corresponde ao formulário acessado
+
+    if (resultado.etapa !== etapaEsperada) {
+
+        throw new Error(
+            "Este link não corresponde a esta etapa de manifestação."
+        );
+
+    }
+
+    formulario.hidden = false;
+    return resultado;
+
+}
+
+// ==========================================================
+// REGISTRO DA MANIFESTAÇÃO NO BACK-END
+// ==========================================================
+
+async function enviarManifestacaoAfastamento(dados) {
+
+    const token = obterTokenRequerimento();
+
+    if (!token) {
+
+        throw new Error(
+            "Link de manifestação inválido."
+        );
+
+    }
+
+    const resposta = await fetch(
+        "/api/afastamento-manifestacao",
+        {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json",
+
+                ...obterCabecalhoSessaoAfastamento()
+
+            },
+
+            body: JSON.stringify({
+                token,
+                dados
+            })
+
+        }
+    );
+
+    const resultado = await resposta.json();
+
+    if (!resposta.ok || !resultado.sucesso) {
+
+        throw new Error(
+            resultado.erro ||
+            "Não foi possível registrar a manifestação."
+        );
+
+    }
+
+    return resultado;
 
 }

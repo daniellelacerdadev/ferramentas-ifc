@@ -14,43 +14,75 @@ const botaoEnviarComissao = document.getElementById(
 const tokenRequerimento = obterTokenRequerimento();
 
 
-// IMPEDE O ENVIO DURANTE OS TESTES INICIAIS
+// ==========================================================
+// ENVIO DO PARECER DA CIS/CPPD
+// ==========================================================
 
-formularioComissao.addEventListener("submit", function (evento) {
+formularioComissao.addEventListener(
+    "submit",
+    async function (evento) {
 
-    evento.preventDefault();
+        evento.preventDefault();
 
-    if (botaoEnviarComissao.disabled) {
+        if (botaoEnviarComissao.disabled) {
 
-        return;
+            return;
+
+        }
+
+        const erros = validarParecerComissao();
+
+        const formularioValido = exibirErrosManifestacao(
+            formularioComissao,
+            "mensagem-erros-comissao",
+            erros
+        );
+
+        if (!formularioValido) {
+
+            return;
+
+        }
+
+        const dados =
+            coletarDadosParecerComissao();
+
+        const textoOriginal =
+            botaoEnviarComissao.textContent;
+
+        botaoEnviarComissao.disabled = true;
+
+        botaoEnviarComissao.textContent =
+            "Registrando parecer...";
+
+        try {
+
+            await enviarManifestacaoAfastamento(dados);
+
+            protegerCamposAnteriores(
+                "#form-parecer-comissao"
+            );
+
+            botaoEnviarComissao.textContent =
+                "Parecer registrado";
+
+            alert(
+                "Parecer registrado com sucesso!"
+            );
+
+        } catch (erro) {
+
+            alert(erro.message);
+
+            botaoEnviarComissao.disabled = false;
+
+            botaoEnviarComissao.textContent =
+                textoOriginal;
+
+        }
 
     }
-
-    const erros = validarParecerComissao();
-
-    const formularioValido = exibirErrosManifestacao(
-        formularioComissao,
-        "mensagem-erros-comissao",
-        erros
-    );
-
-    if (!formularioValido) {
-
-        return;
-
-    }
-
-    const dadosParecerComissao =
-        coletarDadosParecerComissao();
-
-    console.log(
-        "Parecer da comissão - TESTE LOCAL:",
-        dadosParecerComissao
-    );
-
-    alert("Validação e coleta concluídas com sucesso! Teste local.");
-
-});
+);
 
 
 // ==========================================================
@@ -197,10 +229,10 @@ function coletarDadosParecerComissao() {
 
 }
 // ==========================================================
-// INICIALIZAÇÃO TEMPORÁRIA DO FORMULÁRIO
+// INICIALIZAÇÃO DO FORMULÁRIO DA CIS/CPPD
 // ==========================================================
 
-function iniciarFormularioComissao() {
+async function iniciarFormularioComissao() {
 
     protegerCamposAnteriores(".dados-requerente");
 
@@ -210,56 +242,51 @@ function iniciarFormularioComissao() {
 
     botaoEnviarComissao.disabled = true;
 
-    const ambienteLocal = [
+    try {
 
-        "localhost",
-        "127.0.0.1",
-        "[::1]"
+        const resultado =
+            await carregarRequerimentoManifestacao("comissao");
 
-    ].includes(window.location.hostname);
+        // Identificar a comissão competente
 
-    if (!ambienteLocal) {
+        const nomeComissao =
+            identificarComissao(resultado.dados);
 
-        return;
+        atualizarTitulosComissao(nomeComissao);
+
+        // Carregar os dados do requerente
+
+        preencherDadosRequerente(resultado.dados);
+
+        // Carregar a manifestação da chefia
+
+        preencherManifestacaoAnterior(
+            ".dados-chefia",
+            resultado.manifestacoes.chefia
+        );
+
+        // Carregar a manifestação da segunda instância
+
+        preencherManifestacaoAnterior(
+            ".dados-direcao",
+            resultado.manifestacoes.direcao
+        );
+
+        // Preencher a data do parecer
+
+        document.getElementById(
+            "data-comissao"
+        ).value = obterDataAtual();
+
+        // Liberar o envio
+
+        botaoEnviarComissao.disabled = false;
+
+    } catch (erro) {
+
+        alert(erro.message);
 
     }
-
-
-    // IDENTIFICAÇÃO DA COMISSÃO
-
-    const nomeComissao = identificarComissao(dadosTeste);
-
-    atualizarTitulosComissao(nomeComissao);
-
-
-    // CARREGAMENTO DO REQUERIMENTO
-
-    preencherDadosRequerente(dadosTeste);
-
-
-    // CARREGAMENTO DA MANIFESTAÇÃO DA CHEFIA
-
-    preencherManifestacaoAnterior(
-        ".dados-chefia",
-        manifestacaoChefiaTeste
-    );
-
-
-    // CARREGAMENTO DA MANIFESTAÇÃO DA DIREÇÃO
-
-    preencherManifestacaoAnterior(
-        ".dados-direcao",
-        manifestacaoDirecaoTeste
-    );
-
-
-    // DATA DO PARECER
-
-    document.getElementById(
-        "data-comissao"
-    ).value = obterDataAtual();
-
-    botaoEnviarComissao.disabled = false;
 
 }
 

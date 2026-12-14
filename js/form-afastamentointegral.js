@@ -87,6 +87,18 @@ function atualizarUnidadeAdministrativa() {
                         Gabinete do Reitor e demais setores vinculados
                     </option>
 
+                    <option value="auditoria">
+                        Auditoria Interna
+                    </option>
+
+                    <option value="corregedoria">
+                        Corregedoria
+                    </option>
+
+                    <option value="procuradoria">
+                         Procuradoria Federal
+                    </option>
+
                     <option value="proad">
                         Pró-Reitoria de Administração – PROAD
                     </option>
@@ -2145,67 +2157,115 @@ function formularioEstaValido() {
     return true;
 
 }
+
 // ==========================================================
-// ENVIO DO REQUERIMENTO - GERAÇÃO DO PDF INICIAL
+// ENVIO DO REQUERIMENTO DE AFASTAMENTO INTEGRAL
 // ==========================================================
 
-botaoEnviarAfastamento.addEventListener("click", async function (evento) {
-
-    evento.preventDefault();
+let requerimentoRegistrado = null;
 
 
-    if (!formularioEstaValido()) {
+botaoEnviarAfastamento.addEventListener(
 
-        return;
+    "click",
+
+    async function (evento) {
+
+        evento.preventDefault();
+
+        if (
+
+            botaoEnviarAfastamento.disabled ||
+
+            requerimentoRegistrado
+
+        ) {
+
+            return;
+
+        }
+
+        if (!formularioEstaValido()) {
+
+            return;
+
+        }
+
+        botaoEnviarAfastamento.disabled = true;
+
+        botaoEnviarAfastamento.textContent =
+            "Registrando e encaminhando requerimento...";
+
+
+        try {
+
+            const dados =
+                coletarDadosRequerimento();
+
+            const registro =
+                await registrarRequerimento(dados);
+
+            requerimentoRegistrado =
+                registro.afastamentoId;
+
+
+            if (registro.encaminhamento === "pendente") {
+
+                botaoEnviarAfastamento.textContent =
+                    "Solicitação registrada";
+
+                alert(
+
+                    "Seu requerimento foi registrado, " +
+
+                    "mas o encaminhamento dos e-mails está pendente. " +
+
+                    "Não envie uma nova solicitação. " +
+
+                    "Entre em contato com a Gestão de Pessoas " +
+
+                    "para acompanhamento do encaminhamento."
+
+                );
+
+            } else {
+
+                botaoEnviarAfastamento.textContent =
+                    "Solicitação enviada";
+
+                alert(
+
+                    "Requerimento registrado e encaminhado " +
+
+                    "com sucesso! Confira seu e-mail institucional."
+
+                );
+
+            }
+
+        } catch (erro) {
+
+            alert(
+
+                "Não foi possível confirmar o registro. " +
+
+                "Antes de enviar novamente, verifique se " +
+
+                "recebeu a confirmação por e-mail."
+
+            );
+
+            botaoEnviarAfastamento.textContent =
+                "Verificar antes de reenviar";
+
+            // Evitar novo registro em caso de resposta perdida.
+            // A recuperação será tratada na revisão de falhas.
+
+        }
 
     }
 
-
-    const dados = coletarDadosRequerimento();
-
-
-    botaoEnviarAfastamento.disabled = true;
-
-    botaoEnviarAfastamento.textContent = "Gerando PDF...";
-
-
-    try {
-
-        const resultado = await gerarPDFAfastamentoIntegral(dados);
-
-
-        const linkDownload = document.createElement("a");
-
-        linkDownload.href =
-            `data:application/pdf;base64,${resultado.pdfBase64}`;
-
-        linkDownload.download = resultado.nomeArquivo;
-
-
-        document.body.appendChild(linkDownload);
-
-        linkDownload.click();
-
-        linkDownload.remove();
-
-
-        alert("PDF gerado com sucesso!");
-
-    } catch (erro) {
-
-        console.error("Erro ao gerar o PDF:", erro);
-
-        alert("Não foi possível gerar o PDF. Verifique o console.");
-
-    } finally {
-
-        botaoEnviarAfastamento.disabled = false;
-
-        botaoEnviarAfastamento.textContent = "Enviar solicitação";
-
-    }
-
-});
+);
 
 // ==========================================================
 // COERÊNCIA ENTRE O INÍCIO DO CURSO E DO AFASTAMENTO
@@ -2278,3 +2338,38 @@ function coletarDadosRequerimento() {
     return dados;
 
 }
+
+// ==========================================================
+// REGISTRO DO REQUERIMENTO NO BANCO DE DADOS
+// ==========================================================
+
+    async function registrarRequerimento(dados) {
+
+        const resposta = await fetch("/api/afastamento", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({ dados })
+
+    });
+
+    const resultado = await resposta.json();
+
+    if (!resposta.ok || !resultado.sucesso) {
+
+        throw new Error(
+            resultado.erro ||
+            "Não foi possível registrar o requerimento."
+        );
+
+    }
+
+    return resultado;
+
+}
+
+

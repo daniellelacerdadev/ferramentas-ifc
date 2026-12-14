@@ -14,35 +14,77 @@ const botaoEnviarChefia = document.getElementById(
 const tokenRequerimento = obterTokenRequerimento();
 
 
-formularioChefia.addEventListener("submit", function (evento) {
+// ==========================================================
+// ENVIO DA MANIFESTAÇÃO DA CHEFIA IMEDIATA
+// ==========================================================
 
-    evento.preventDefault();
+formularioChefia.addEventListener(
+    "submit",
+    async function (evento) {
 
-    const erros = validarManifestacaoChefia();
+        evento.preventDefault();
 
-    const formularioValido = exibirErrosManifestacao(
-        formularioChefia,
-        "mensagem-erros-chefia",
-        erros
-    );
+        if (botaoEnviarChefia.disabled) {
 
-    if (!formularioValido) {
+            return;
 
-        return;
+        }
+
+        const erros = validarManifestacaoChefia();
+
+        const formularioValido = exibirErrosManifestacao(
+            formularioChefia,
+            "mensagem-erros-chefia",
+            erros
+        );
+
+        if (!formularioValido) {
+
+            return;
+
+        }
+
+        const dados =
+            coletarDadosManifestacaoChefia();
+
+        const textoOriginal =
+            botaoEnviarChefia.textContent;
+
+        botaoEnviarChefia.disabled = true;
+
+        botaoEnviarChefia.textContent =
+            "Registrando manifestação...";
+
+        try {
+
+            await enviarManifestacaoAfastamento(dados);
+
+            // Impedir novas alterações pela interface
+
+            protegerCamposAnteriores(
+                "#form-manifestacao-chefia"
+            );
+
+            botaoEnviarChefia.textContent =
+                "Manifestação registrada";
+
+            alert(
+                "Manifestação registrada com sucesso!"
+            );
+
+        } catch (erro) {
+
+            alert(erro.message);
+
+            botaoEnviarChefia.disabled = false;
+
+            botaoEnviarChefia.textContent =
+                textoOriginal;
+
+        }
 
     }
-
-    const dadosManifestacaoChefia =
-    coletarDadosManifestacaoChefia();
-
-console.log(
-    "Manifestação da chefia - TESTE LOCAL:",
-    dadosManifestacaoChefia
 );
-
-alert("Validação e coleta concluídas com sucesso! Teste local.");
-
-});
 
 
 
@@ -214,36 +256,41 @@ function coletarDadosManifestacaoChefia() {
 
 }
 // ==========================================================
-// INICIALIZAÇÃO TEMPORÁRIA DO FORMULÁRIO
+// INICIALIZAÇÃO DO FORMULÁRIO DA CHEFIA IMEDIATA
 // ==========================================================
 
-function iniciarFormularioChefia() {
+async function iniciarFormularioChefia() {
 
     protegerCamposAnteriores(".dados-requerente");
 
     botaoEnviarChefia.disabled = true;
 
-    const ambienteLocal = [
+    try {
 
-        "localhost",
-        "127.0.0.1",
-        "[::1]"
+        // Recuperar os dados registrados no Neon
 
-    ].includes(window.location.hostname);
+        const resultado =
+            await carregarRequerimentoManifestacao("chefia");
 
-    if (!ambienteLocal) {
+        // Preencher os dados do requerente
 
-        return;
+        preencherDadosRequerente(resultado.dados);
+
+        // Preencher a data da manifestação
+
+        document.getElementById(
+            "data-manifestacao-chefia"
+        ).value = obterDataAtual();
+
+        // Liberar o envio
+
+        botaoEnviarChefia.disabled = false;
+
+    } catch (erro) {
+
+        alert(erro.message);
 
     }
-
-    preencherDadosRequerente(dadosTeste);
-
-    document.getElementById(
-        "data-manifestacao-chefia"
-    ).value = obterDataAtual();
-
-    botaoEnviarChefia.disabled = false;
 
 }
 

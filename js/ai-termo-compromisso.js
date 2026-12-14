@@ -1,85 +1,249 @@
+// ==========================================================
+// DADOS DO REQUERENTE RECUPERADOS DO BACK-END
+// ==========================================================
 
+let dadosRequerenteTermo = null;
+
+
+// ==========================================================
+// CONSULTA DOS DADOS DO TERMO
+// ==========================================================
+
+async function carregarDadosTermo() {
+
+    const token = obterTokenRequerimento();
+
+    if (!token) {
+
+        throw new Error(
+            "Link do Termo de Compromisso inválido."
+        );
+
+    }
+
+    const parametros = new URLSearchParams({
+        token: token
+    });
+
+    const resposta = await fetch(
+        `/api/afastamento-termo?${parametros}`,
+        {
+            method: "GET",
+
+            headers: obterCabecalhoSessaoAfastamento(),
+
+            cache: "no-store"
+        }
+    );
+
+    const resultado = await resposta.json();
+
+    if (!resposta.ok || !resultado.sucesso) {
+
+        throw new Error(
+            resultado.erro ||
+            "Não foi possível carregar o Termo."
+        );
+
+    }
+
+    return resultado.dados;
+
+}
+
+// ==========================================================
+// REGISTRO DO TERMO NO BACK-END
+// ==========================================================
+
+async function registrarTermoCompromisso(dados) {
+
+    const token = obterTokenRequerimento();
+
+    if (!token) {
+
+        throw new Error(
+            "Link do Termo de Compromisso inválido."
+        );
+
+    }
+
+    const resposta = await fetch(
+        "/api/afastamento-termo",
+        {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json",
+
+                ...obterCabecalhoSessaoAfastamento()
+
+            },
+
+            body: JSON.stringify({
+                token,
+                dados
+            })
+
+        }
+    );
+
+    const resultado = await resposta.json();
+
+    if (!resposta.ok || !resultado.sucesso) {
+
+        throw new Error(
+
+            resultado.erro ||
+
+            "Não foi possível registrar o Termo."
+
+        );
+
+    }
+
+    return resultado;
+
+}
 // ==========================================================
 // EVENTO DE ENVIO DO TERMO
 // ==========================================================
 
-formularioTermo.addEventListener("submit", async function (evento) {
+// ==========================================================
+// ENVIO DO TERMO DE COMPROMISSO
+// ==========================================================
 
-    evento.preventDefault();
+let termoRegistrado = false;
 
-    if (botaoEnviarTermo.disabled) {
+let documentoTermo = null;
 
-        return;
 
-    }
+formularioTermo.addEventListener(
+    "submit",
+    async function (evento) {
 
-    const erros = validarTermoCompromisso();
+        evento.preventDefault();
 
-    const formularioValido = exibirErrosManifestacao(
-        formularioTermo,
-        "mensagem-erros",
-        erros
-    );
+        if (botaoEnviarTermo.disabled) {
 
-    if (!formularioValido) {
+            return;
 
-        return;
+        }
 
-    }
+        const textoOriginal =
+            botaoEnviarTermo.textContent;
 
-    const dadosTermo = coletarDadosTermo();
+        botaoEnviarTermo.disabled = true;
 
-    const textoOriginal = botaoEnviarTermo.textContent;
+        try {
 
-    botaoEnviarTermo.disabled = true;
+            if (!termoRegistrado) {
 
-    botaoEnviarTermo.textContent = "Gerando PDF...";
+                const erros = validarTermoCompromisso();
 
-    try {
+                const formularioValido =
+                    exibirErrosManifestacao(
 
-        const resultado = await gerarPDFTermoCompromisso(
+                        formularioTermo,
 
-            dadosTeste,
+                        "mensagem-erros",
 
-            dadosTermo
+                        erros
 
-        );
+                    );
 
-        const link = document.createElement("a");
+                if (!formularioValido) {
 
-        link.href =
-            `data:application/pdf;base64,${resultado.pdfBase64}`;
+                    botaoEnviarTermo.disabled = false;
 
-        link.download = resultado.nomeArquivo;
+                    return;
 
-        document.body.appendChild(link);
+                }
 
-        link.click();
 
-        link.remove();
+                const dadosTermo = coletarDadosTermo();
 
-        alert("PDF do Termo de Compromisso gerado com sucesso!");
 
-    } catch (erro) {
+                // Gerar o PDF antes de invalidar o token
 
-        console.error(
-            "Erro ao gerar o Termo de Compromisso:",
-            erro
-        );
+                botaoEnviarTermo.textContent =
+                    "Gerando PDF...";
 
-        alert(
-            "Não foi possível gerar o PDF do Termo de Compromisso."
-        );
+                documentoTermo =
+                    await gerarPDFTermoCompromisso(
 
-    } finally {
+                        dadosRequerenteTermo,
 
-        botaoEnviarTermo.disabled = false;
+                        dadosTermo
 
-        botaoEnviarTermo.textContent = textoOriginal;
+                    );
 
-    }
 
-});
+                // Registrar os compromissos no Neon
+
+                botaoEnviarTermo.textContent =
+                    "Registrando Termo...";
+
+                await registrarTermoCompromisso(
+                    dadosTermo
+                );
+
+                termoRegistrado = true;
+
+
+                // Proteger os compromissos registrados
+
+                protegerCamposAnteriores(
+                    "#form-termo-compromisso"
+                );
+
+            }
+
+
+            // Disponibilizar o documento para download
+
+            const link = document.createElement("a");
+
+            link.href =
+                `data:application/pdf;base64,${documentoTermo.pdfBase64}`;
+
+            link.download =
+                documentoTermo.nomeArquivo;
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            link.remove();
+
+
+            botaoEnviarTermo.textContent =
+                "Baixar Termo de Compromisso novamente";
+
+            document.getElementById(
+                "mensagem-sucesso"
+            ).textContent =
+
+                "Termo de Compromisso registrado com sucesso. " +
+
+                "Providencie sua inclusão no processo administrativo.";
+
+
+        } catch (erro) {
+
+            alert(erro.message);
+
+            botaoEnviarTermo.textContent =
+                textoOriginal;
+
+        } finally {
+
+            botaoEnviarTermo.disabled = false;
+
+        }
+
+    });
 
 
 // ==========================================================
@@ -121,59 +285,52 @@ function preencherDadosTermo(dados) {
 
 
 // ==========================================================
-// INICIALIZAÇÃO TEMPORÁRIA DO FORMULÁRIO
+// INICIALIZAÇÃO DO TERMO DE COMPROMISSO
 // ==========================================================
 
-function iniciarFormularioTermo() {
+async function iniciarFormularioTermo() {
 
-    const ambienteLocal = [
-
-        "localhost",
-        "127.0.0.1"
-
-    ].includes(window.location.hostname);
-
-    if (!ambienteLocal) {
-
-        document.getElementById(
-            "mensagem-sucesso"
-        ).textContent =
-            "O formulário ainda não está disponível para preenchimento.";
-
-        return;
-
-    }
+    botaoEnviarTermo.disabled = true;
 
     try {
 
-        const dados = {
+        await verificarAcessoAfastamento(formularioTermo);
 
-            ...dadosTeste
+        // Recuperar os dados oficiais do requerimento
 
-        };
+        dadosRequerenteTermo =
+            await carregarDadosTermo();
+
+        // Gerar os compromissos do formulário
 
         gerarSecoesFormularioTermo();
+
+        // Configurar os compromissos conforme a carreira
+
         configurarCompromissosPorCarreira(
-            dados["tipo-cargo"]
+            dadosRequerenteTermo["tipo-cargo"]
         );
 
-        preencherDadosTermo(dados);
+        // Preencher os dados do servidor
+
+        preencherDadosTermo(
+            dadosRequerenteTermo
+        );
+
+        // Atualizar a barra de progresso
 
         atualizarProgressoTermo();
 
-      botaoEnviarTermo.disabled = false;
+        // Liberar o preenchimento e envio
+
+        formularioTermo.hidden = false;
+        botaoEnviarTermo.disabled = false;
 
     } catch (erro) {
 
-        console.error(
-            "Erro ao carregar o Termo de Compromisso:",
-            erro
-        );
-
         document.getElementById(
             "mensagem-sucesso"
-        ).textContent =
-            "Não foi possível carregar o Termo de Compromisso.";
+        ).textContent = erro.message;
 
     }
 
