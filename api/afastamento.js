@@ -13,7 +13,11 @@ import {
     enviarEmailsIniciais
 } from "../lib/enviar-afastamento.js";
 
-const sql = neon(process.env.DATABASE_URL);
+const sql = neon(
+    process.env.VERCEL_ENV === "preview"
+        ? process.env.DATABASE_URL_TESTE
+        : process.env.DATABASE_URL
+);
 
 
 // ==========================================================
