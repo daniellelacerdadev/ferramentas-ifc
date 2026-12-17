@@ -97,9 +97,15 @@ export default async function handler(req, res) {
 
     } catch (erro) {
 
-        console.error(
-            "Falha na verificação de acesso."
-        );
+       console.error("Falha na verificação de acesso:", {
+    tipo: erro.name,
+    codigo: erro.code || null,
+    motivo: [
+        "Link inválido, expirado ou já utilizado.",
+        "Chave de segurança não configurada corretamente.",
+        "Não foi possível enviar o código. Tente novamente após um minuto."
+    ].includes(erro.message) ? erro.message : "Outra falha interna"
+});
 
         return res.status(400).json({
 
