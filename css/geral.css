@@ -195,6 +195,38 @@ h3, h5, h6 {
   font-size: 0.9rem;
 }
 
+.dropdown summary {
+    cursor: pointer;
+}
+
+.dropdown details[open] > .dropdown-content {
+    display: block;
+}
+
+.dropdown details .dropdown-content {
+    background-color: #e8fbe8;
+    border: 1px solid #c4dfc4;
+    border-radius: 10px;
+    padding: 8px;
+    margin-top: 6px;
+    list-style: none;
+}
+
+.dropdown details .dropdown-content a {
+    display: block;
+    color: var(--cor-verde-principal, #2d5929);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+}
+
+.dropdown details .dropdown-content a:hover,
+.dropdown details .dropdown-content a:focus-visible {
+    background-color: #cce8cc;
+}
+
 /*-- Media print --*/
 
 @media print {
